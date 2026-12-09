@@ -118,19 +118,19 @@ document.addEventListener("click",e=>{ac();if(e.target.closest(".btn,.tile,.slot
 /* ================= GENERADORES DE EJERCICIOS ================= */
 const ex_=(title,line,ans,extra,why)=>({title,line,ans:ans.map(String),extra:extra.map(String),why});
 const AS=[2,3,4,5,10];
-function gCalc(){let a,n;do{a=pick(AS);n=rnd(2,6)}while(a**n>1e6);
+function gCalc(){let a,n;do{a=pick(AS);n=rnd(2,12)}while(a**n>1e12);
   const f=Array(Math.min(n,4)).fill(a).join(" · ")+(n>4?" · …":"");
   return ex_("Calcula la potencia",`${pw(a,n)} = {0}`,[fN(a**n)],[fN(a*n),fN(n**a),fN(a**(n+1)),fN(a**(n-1))],[`Multiplicamos el ${a} por sí mismo ${n} veces: ${f}`,`<b>${pw(a,n)} = ${fN(a**n)}</b>`,`⚠️ No es ${a}·${n}=${a*n}: el exponente cuenta las veces, no multiplica.`])}
 function gProd(){let a,m,n;const neg=Math.random()<.4;
-  do{a=pick([2,3,5,10]);m=neg?-rnd(1,5):rnd(1,6);n=rnd(2,7)}while(a**Math.abs(m+n)>1e6);
+  do{a=pick([2,3,5,10]);m=neg?-rnd(1,9):rnd(1,10);n=rnd(2,11)}while(a**Math.abs(m+n)>1e12);
   const e=m+n,v=fN(a**Math.abs(e));
   const line=`${pw(a,m)} · ${pw(a,n)} = ${a}<sup>{0}</sup> = ${e>=0?"{1}":"1/{1}"}`;
   return ex_("Multiplica potencias de la misma base",line,[S(e),v],[S(m*n),S(Math.abs(m)+n),S(e+1),S(e-1),fN(a**(Math.abs(e)+1)),fN(a*Math.abs(e))],[`Misma base ${a} → <b>se suman los exponentes</b>`,`${S(m)} + ${S(n)} = <b>${S(e)}</b>`,e>=0?`${pw(a,e)} = ${v}`:`Exponente negativo → ${pw(a,e)} = 1/${pw(a,-e)} = 1/${v}`])}
-function gQuot(){let a,m,n;do{a=pick([2,3,5,10]);m=rnd(1,7);n=rnd(1,7)}while(m===n||a**Math.abs(m-n)>1e6);
+function gQuot(){let a,m,n;do{a=pick([2,3,5,10]);m=rnd(1,12);n=rnd(1,12)}while(m===n||a**Math.abs(m-n)>1e12);
   const e=m-n,v=fN(a**Math.abs(e));
   const line=`${pw(a,m)} : ${pw(a,n)} = ${a}<sup>{0}</sup> = ${e>=0?"{1}":"1/{1}"}`;
   return ex_(e<0?"Divide: ¡sale exponente negativo!":"Divide potencias de la misma base",line,[S(e),v],[S(m+n),S(n-m)===S(e)?S(e+1):S(n-m),S(e+1),S(e-1),fN(a**(Math.abs(e)+1)),fN(a*Math.abs(e))],[`Misma base ${a} → <b>se restan los exponentes</b>`,`${m} − ${n} = <b>${S(e)}</b>`,e>=0?`${pw(a,e)} = ${v}`:`Exponente negativo → ${pw(a,e)} = 1/${pw(a,-e)} = 1/${v}`])}
-function gPow(){let a,m,n;const neg=Math.random()<.35;do{a=pick([2,3,5,10]);m=neg?-rnd(1,3):rnd(2,4);n=rnd(2,3)}while(a**Math.abs(m*n)>1e6);
+function gPow(){let a,m,n;const neg=Math.random()<.35;do{a=pick([2,3,5,10]);m=neg?-rnd(1,4):rnd(2,6);n=rnd(2,4)}while(a**Math.abs(m*n)>1e12);
   const e=m*n,v=fN(a**Math.abs(e));
   return ex_("Potencia de una potencia",`(${pw(a,m)})<sup>${n}</sup> = ${a}<sup>{0}</sup> = ${e>=0?"{1}":"1/{1}"}`,[S(e),v],[S(m+n),S(-e),S(e+1),S(e-1),fN(a**Math.abs(m+n)),fN(a*Math.abs(e))],[`Potencia de potencia → <b>se multiplican los exponentes</b>`,`${S(m)} · ${n} = <b>${S(e)}</b>`,e>=0?`${pw(a,e)} = ${v}`:`${pw(a,e)} = 1/${pw(a,-e)} = 1/${v}`])}
 function gZero(){if(Math.random()<.5){const a=pick([7,12,25,100,3,9]);return ex_("Exponente cero",`${a}<sup>0</sup> = {0}`,["1"],["0",String(a),"−1",String(a*2)],[`Todo número (≠ 0) elevado a 0 vale <b>1</b>`,`Porque ${a}⁰ = ${a}¹ : ${a}¹ = 1`])}
@@ -142,9 +142,22 @@ function gSign(){const k=rnd(1,2);if(k===1){const b=pick([2,3,4,5,10]),n=rnd(2,5
   const a=pick([2,3,4,5]),n=rnd(2,4),v=-(a**n);return ex_("¡Sin paréntesis!",`${MINUS}${a}${sup(n)} = {0}`,[S(v)],[S(-v),S(-a*n),S(a*n),S(v+1)],[`Sin paréntesis el signo menos <b>no se eleva</b>: queda −(${a}${sup(n)})`,`${MINUS}${a}${sup(n)} = −${fN(a**n)}`])}
 function gComb(){let a,m,n,k;do{a=pick([2,3,5,10]);m=rnd(1,6);n=rnd(1,6);k=rnd(1,8)}while(m+n===k);
   const e=m+n-k;return ex_("Combina las propiedades",`${pw(a,m)} · ${pw(a,n)} : ${pw(a,k)} = ${a}<sup>{0}</sup>`,[S(e)],[S(m+n+k),S(m*n-k),S(k-m-n),S(e+1),S(e-1)],[`Primero se suman los de arriba: ${m} + ${n} = ${m+n}`,`Luego se restan: ${m+n} − ${k} = <b>${S(e)}</b>`,e<0?`(Exponente negativo → es una fracción 1/${a}${sup(-e)})`:"✔"]) }
+
+const fra=(x,y)=>`<span class="frac"><span>${x}</span><span class="l"></span><span>${y}</span></span>`;
+function gFrac(){let a,b;do{a=rnd(1,5);b=rnd(2,6)}while(a===b);const n=rnd(2,4);
+  if(Math.random()<.5)return ex_("Fracción elevada a un exponente",`(${fra(a,b)})${sup(n)} = ${fra("{0}","{1}")}`,[fN(a**n),fN(b**n)],[fN(a*n),fN(b*n),fN(a**n+1),fN(b**(n+1))],[`Se eleva el <b>numerador</b> y el <b>denominador</b>: (${a}/${b})${sup(n)} = ${pw(a,n)}/${pw(b,n)}`,`${pw(a,n)} = ${fN(a**n)} y ${pw(b,n)} = ${fN(b**n)}`,`<b>${fN(a**n)}/${fN(b**n)}</b>`]);
+  return ex_("Fracción con exponente negativo (¡se invierte!)",`(${fra(a,b)})${sup(-n)} = ${fra("{0}","{1}")}`,[fN(b**n),fN(a**n)],[fN(a*n),fN(b*n),fN(a**n+1),fN(b**n+2)],[`Exponente negativo → <b>se da la vuelta a la fracción</b>: (${a}/${b})${sup(-n)} = (${b}/${a})${sup(n)}`,`Ahora se eleva arriba y abajo: ${pw(b,n)}/${pw(a,n)}`,`<b>${fN(b**n)}/${fN(a**n)}</b>`])}
+function gUnit(){const a=pick([2,3,4,5,10]),n=rnd(1,4);return ex_("Inverso elevado a negativo",`(1/${a})${sup(-n)} = {0}`,[fN(a**n)],[S(-(a**n)),fN(a*n),"1/"+fN(a**n),fN(a**(n+1))],[`Se invierte: (1/${a})${sup(-n)} = (${a}/1)${sup(n)} = ${pw(a,n)}`,`= <b>${fN(a**n)}</b>`])}
+function gBase10(){const t=rnd(1,4);
+  if(t===1){const n=rnd(2,12);return ex_("Expresa como potencia de base 10",`${dec("1",-n)} = 10<sup>{0}</sup>`,[S(-n)],[String(n),S(-(n-1)),S(-(n+1))],[`Contamos los lugares decimales hasta el 1: ${n}`,`${dec("1",-n)} = 1/10${sup(n)} = <b>10${sup(-n)}</b>`])}
+  if(t===2){const n=rnd(3,12);return ex_("Expresa como potencia de base 10",`${dec("1",n)} = 10<sup>{0}</sup>`,[String(n)],[S(-n),String(n-1),String(n+1)],[`Contamos los ceros: ${n}`,`<b>10${sup(n)}</b>`])}
+  if(t===3){const k=rnd(1,6),p=pick([-3,-2,-1,2,3]);return ex_("Potencia de una potencia de 10",`${dec("1",k)}${sup(p)} = 10<sup>{0}</sup>`,[S(k*p)],[S(k+p),S(-k*p),S(k-p),S(k*p+1)],[`${dec("1",k)} = 10${sup(k)}`,`(10${sup(k)})${sup(p)} → se multiplican los exponentes: ${k} · ${S(p)} = <b>${S(k*p)}</b>`])}
+  const k=rnd(1,6),p=pick([-3,-2,-1,2,3]);return ex_("Base decimal elevada (¡raro!)",`${dec("1",-k)}${sup(p)} = 10<sup>{0}</sup>`,[S(-k*p)],[S(k*p),S(-k+p),S(k+p),S(-k*p+1)],[`${dec("1",-k)} = 10${sup(-k)}`,`(10${sup(-k)})${sup(p)} → ${S(-k)} · ${S(p)} = <b>${S(-k*p)}</b>`])}
+function gSimp(){let a,b,m1,n1,m2,n2;do{[a,b]=shuffle([2,3,5,6,7]).slice(0,2);m1=rnd(1,9);n1=rnd(1,9);m2=rnd(1,9);n2=rnd(1,9)}while(m1===m2&&n1===n2);
+  const x=m1-m2,y=n1-n2;return ex_("Simplifica con dos bases",`${fra(`${a}${sup(m1)} · ${b}${sup(n1)}`,`${a}${sup(m2)} · ${b}${sup(n2)}`)} = ${a}<sup>{0}</sup> · ${b}<sup>{1}</sup>`,[S(x),S(y)],[S(m1+m2),S(n1+n2),S(-x),S(-y),S(x+1),S(y-1)],[`Cada base por separado: se <b>restan</b> los exponentes de arriba menos los de abajo`,`Base ${a}: ${m1} − ${m2} = <b>${S(x)}</b>`,`Base ${b}: ${n1} − ${n2} = <b>${S(y)}</b>`])}
 const COEF=["1,2","4,5","6,8","9,3","2","7","3,14","8,64","5,07","1,6","2,5"];
-function gBig(){const c=pick(COEF),e=rnd(3,9);return ex_("Pasa a notación científica (número grande)",`${dec(c,e)} = {0} · 10<sup>{1}</sup>`,[c,String(e)],[dec(c,1),dec(c,-1),String(e+1),String(e-1),S(-e)],[`Movemos la coma <b>hacia la izquierda</b> hasta dejar una sola cifra delante: <b>${c}</b>`,`La hemos movido ${e} lugares → exponente <b>+${e}</b>`,`${dec(c,e)} = <b>${c} · 10${sup(e)}</b>`])}
-function gSmall(){const c=pick(COEF),e=rnd(2,8);return ex_("Pasa a notación científica (número pequeño)",`${dec(c,-e)} = {0} · 10<sup>{1}</sup>`,[c,S(-e)],[dec(c,1),dec(c,-1),String(e),S(-(e+1)),S(-(e-1))],[`Movemos la coma <b>hacia la derecha</b> hasta pasar la primera cifra distinta de 0: <b>${c}</b>`,`La hemos movido ${e} lugares → exponente <b>${S(-e)}</b> (¡negativo, porque el número es pequeño!)`,`${dec(c,-e)} = <b>${c} · 10${sup(-e)}</b>`])}
+function gBig(){const c=pick(COEF),e=rnd(5,15);return ex_("Pasa a notación científica (número grande)",`${dec(c,e)} = {0} · 10<sup>{1}</sup>`,[c,String(e)],[dec(c,1),dec(c,-1),String(e+1),String(e-1),S(-e)],[`Movemos la coma <b>hacia la izquierda</b> hasta dejar una sola cifra delante: <b>${c}</b>`,`La hemos movido ${e} lugares → exponente <b>+${e}</b>`,`${dec(c,e)} = <b>${c} · 10${sup(e)}</b>`])}
+function gSmall(){const c=pick(COEF),e=rnd(4,14);return ex_("Pasa a notación científica (número pequeño)",`${dec(c,-e)} = {0} · 10<sup>{1}</sup>`,[c,S(-e)],[dec(c,1),dec(c,-1),String(e),S(-(e+1)),S(-(e-1))],[`Movemos la coma <b>hacia la derecha</b> hasta pasar la primera cifra distinta de 0: <b>${c}</b>`,`La hemos movido ${e} lugares → exponente <b>${S(-e)}</b> (¡negativo, porque el número es pequeño!)`,`${dec(c,-e)} = <b>${c} · 10${sup(-e)}</b>`])}
 function gToDec(){const c=pick(COEF),e=pick([-7,-6,-5,-4,-3,-2,2,3,4,5,6,7]);const r=dec(c,e);
   return ex_("Pasa a número decimal",`${c} · 10${sup(e)} = {0}`,[r],[dec(c,e+1),dec(c,e-1),dec(c,-e),dec(c,e+2)],[`Exponente ${S(e)}: movemos la coma <b>${e>0?"a la derecha":"a la izquierda"}</b> ${Math.abs(e)} lugares`,`${c} · 10${sup(e)} = <b>${r}</b>`])}
 function gAdjust(){const c=pick(["4,5","2,3","7,8","1,25","6,2","3,5"]),e=pick([-6,-4,-3,-2,2,3,5,7]);
@@ -162,8 +175,8 @@ function gSumNC(){const a=rnd(1,8),b=rnd(1,9),m=rnd(-4,8);const bd=dec(String(b)
   return ex_("Suma igualando exponentes",`${a} · 10${sup(m)} + ${b} · 10${sup(m-1)} = ${a} · 10${sup(m)} + {0} · 10${sup(m)} = {1} · 10${sup(m)}`,[bd,tot],[String(b),dec(String(b),-2),String(a+b),dec(String(a*10+b),-2),dec(String(a*10+b),0)],[`Para sumar hace falta el <b>mismo exponente</b>: ${b} · 10${sup(m-1)} = ${bd} · 10${sup(m)} (la coma salta 1 lugar a la izquierda)`,`Ahora se suman los coeficientes: ${a} + ${bd} = <b>${tot}</b>`,`<b>${tot} · 10${sup(m)}</b>`])}
 
 const PRACT={calc:["⚡","Calcular potencias",gCalc],prod:["✖️","Multiplicar potencias",gProd],quot:["➗","Dividir potencias",gQuot],pow:["🪜","Potencia de potencia",gPow],zero:["1️⃣","Exponente 0",gZero],neg:["🔻","Exponente negativo",()=>Math.random()<.35?gZero():gNeg()],sign:["➖","Signo de la potencia",gSign],comb:["🧩","Combinadas",gComb],
- big:["🔼","Pasar a NC: grandes",gBig],small:["🔽","Pasar a NC: pequeños",gSmall],dec:["🔢","NC a decimal",gToDec],adj:["🔧","Ajustar coeficiente",gAdjust],pnc:["✖️","Multiplicar en NC",gProdNC],qnc:["➗","Dividir en NC",gQuotNC],snc:["➕","Sumar en NC",gSumNC]};
-const POT=["calc","prod","quot","pow","zero","neg","sign","comb"],NC=["big","small","dec","adj","pnc","qnc","snc"];
+ big:["🔼","Pasar a NC: grandes",gBig],small:["🔽","Pasar a NC: pequeños",gSmall],dec:["🔢","NC a decimal",gToDec],adj:["🔧","Ajustar coeficiente",gAdjust],pnc:["✖️","Multiplicar en NC",gProdNC],qnc:["➗","Dividir en NC",gQuotNC],snc:["➕","Sumar en NC",gSumNC],frac:["🍰","Fracciones elevadas",gFrac],unit:["↩️","Inverso negativo",gUnit],b10:["🔟","Expresar en base 10",gBase10],simp:["🧮","Simplificar con 2 bases",gSimp]};
+const POT=["calc","prod","quot","pow","zero","neg","sign","comb","frac","unit","b10","simp"],NC=["big","small","dec","adj","pnc","qnc","snc"];
 
 /* ================= LECCIONES PASO A PASO ================= */
 const base=(a)=>`<span class="base">${a}</span>`;
@@ -232,9 +245,13 @@ function lSumNC(){const a=rnd(1,8),b=rnd(1,9),m=rnd(-3,7),k=rnd(1,2);const bd=de
   return{title:"Sumar en notación científica",steps:[`<span class="tag">Reto</span><div class="math">${a} · 10${sup(m)} + ${b} · 10${sup(m-k)} = ?</div><div class="mut">Los exponentes son distintos: no se puede sumar directamente.</div>`,
   `<span class="tag">Igualamos exponentes</span><div>Escribimos el segundo con 10${sup(m)}: movemos la coma ${k} lugar${k>1?"es":""} a la izquierda y el exponente <b>sube ${k}</b>.</div><div class="math">${b} · 10${sup(m-k)} = ${bd} · 10${sup(m)}</div>`,
   `<span class="tag">Ya podemos sumar</span><div class="math">(${a} + ${bd}) · 10${sup(m)}</div>`,`<span class="tag">Resultado</span><div class="math ok">${tot} · 10${sup(m)}</div>`]}}
+
+function lFrac(){let a,b;do{a=rnd(1,4);b=rnd(2,5)}while(a===b);const n=rnd(2,3);
+  return{title:"Fracciones elevadas y exponente negativo",steps:[`<span class="tag">Reto</span><div class="math">(${fra(a,b)})${sup(n)} = ?</div>`,`<span class="tag">Repetimos la fracción</span><div class="math">${Array(n).fill(fra(a,b)).join(" · ")}</div>`,`<span class="tag">Arriba con arriba, abajo con abajo</span><div class="math">${fra(Array(n).fill(a).join(" · "),Array(n).fill(b).join(" · "))} = ${fra(fN(a**n),fN(b**n))}</div><div>Regla: <b>se eleva el numerador y el denominador</b>.</div>`,`<span class="tag">¿Y si el exponente es negativo?</span><div class="math">(${fra(a,b)})${sup(-n)} = (${fra(b,a)})${sup(n)} = ${fra(fN(b**n),fN(a**n))}</div><div><b class="y">Se da la vuelta a la fracción</b> y el exponente pasa a positivo.</div>`]}}
+function lBase10(){const k=rnd(2,5),p=pick([-3,-2,2,3]);return{title:"Expresar como potencia de base 10",steps:[`<span class="tag">Número grande</span><div class="math">${dec("1",k+2)} = 10${sup(k+2)}</div><div>Se cuentan los <b>ceros</b>: ${k+2}.</div>`,`<span class="tag">Número pequeño</span><div class="math">${dec("1",-(k+1))} = 10${sup(-(k+1))}</div><div>Se cuentan los <b>lugares decimales</b> hasta el 1: ${k+1} → exponente <b class="ko">negativo</b>.</div>`,`<span class="tag">Con exponente fuera</span><div class="math">${dec("1",k)}${sup(p)}</div><div>Primero lo escribimos en base 10: ${dec("1",k)} = 10${sup(k)}</div>`,`<span class="tag">Potencia de potencia</span><div class="math">(10${sup(k)})${sup(p)} = 10<sup>${k} · ${S(p)}</sup> = <span class="ok">10${sup(k*p)}</span></div>`]}}
 const LESS={potencia:["📘","¿Qué es una potencia?",lPotencia,"calc"],prod:["✖️","Multiplicar potencias",lProd,"prod"],quot:["➗","Dividir potencias",lQuot,"quot"],pot:["🪜","Potencia de potencia",lPot,"pow"],neg:["🔻","Exponente 0 y negativo",lNeg,"neg"],sign:["➖","Signo de las potencias",lSign,"sign"],
- ncwhat:["🔬","¿Qué es la notación científica?",lNCwhat,"adj"],big:["🔼","Números grandes → NC",lBig,"big"],small:["🔽","Números pequeños → NC",lSmall,"small"],dec:["🔢","NC → decimal",lDec,"dec"],pnc:["✖️","Multiplicar en NC",lProdNC,"pnc"],qnc:["➗","Dividir en NC",lQuotNC,"qnc"],snc:["➕","Sumar en NC",lSumNC,"snc"]};
-const LP=["potencia","prod","quot","pot","neg","sign"],LN=["ncwhat","big","small","dec","pnc","qnc","snc"];
+ ncwhat:["🔬","¿Qué es la notación científica?",lNCwhat,"adj"],big:["🔼","Números grandes → NC",lBig,"big"],small:["🔽","Números pequeños → NC",lSmall,"small"],dec:["🔢","NC → decimal",lDec,"dec"],pnc:["✖️","Multiplicar en NC",lProdNC,"pnc"],qnc:["➗","Dividir en NC",lQuotNC,"qnc"],snc:["➕","Sumar en NC",lSumNC,"snc"],frac:["🍰","Fracciones elevadas",lFrac,"frac"],b10:["🔟","Expresar en base 10",lBase10,"b10"]};
+const LP=["potencia","prod","quot","pot","neg","sign","frac","b10"],LN=["ncwhat","big","small","dec","pnc","qnc","snc"];
 
 /* ================= INTERFAZ ================= */
 const app=$("#app");$("#home").onclick=home;
