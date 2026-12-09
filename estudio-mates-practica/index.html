@@ -1,0 +1,288 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body>
+<title>Práctica de Potencias y Notación Científica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a0d12;--surface:#111620;--surface2:#161c28;--border:#1e2a3a;--accent:#00d4a0;--accent-dim:rgba(0,212,160,.12);--accent-line:rgba(0,212,160,.3);--red:#ff4d6a;--red-dim:rgba(255,77,106,.12);--yellow:#f5c542;--purple:#9d7bff;--blue:#4da3ff;--text:#e8edf5;--text2:#7a8fa8;--text3:#3d5068;--font:'Space Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(1200px 600px at 50% -10%,rgba(0,212,160,.07),transparent),var(--bg);color:var(--text);font-family:var(--font);font-size:16px;line-height:1.5;min-height:100vh}
+button{font-family:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;background:var(--surface);border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.4px;cursor:pointer;min-width:0}
+.brand span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.orb{width:14px;height:14px;border-radius:50%;flex-shrink:0;background:radial-gradient(circle at 30% 30%,#6ffdd6,var(--accent));box-shadow:0 0 14px var(--accent);animation:orb 2.4s ease-in-out infinite}
+@keyframes orb{50%{box-shadow:0 0 22px var(--accent)}}
+.wal{display:flex;align-items:center;gap:8px}
+.chip{background:var(--accent-dim);border:1px solid var(--accent-line);border-radius:30px;padding:5px 12px;font-family:var(--mono);font-weight:700;color:var(--accent);font-size:.85rem;white-space:nowrap}
+.snd{background:var(--surface2);border:1px solid var(--border);border-radius:10px;width:36px;height:34px}
+main{max-width:900px;margin:0 auto;padding:18px 16px 80px}
+h1{font-size:clamp(1.7rem,6vw,2.4rem);letter-spacing:-1px;line-height:1.1}
+h1 span{color:var(--accent)}
+h2{font-size:1.15rem;margin:22px 0 10px;letter-spacing:-.3px}
+.mut{color:var(--text2);font-size:.92rem}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.topic{display:flex;flex-direction:column;gap:10px;text-align:left}
+.topic b{font-size:1rem}
+.topic .row{display:flex;gap:8px}
+.btn{border:1px solid var(--border);background:var(--surface2);border-radius:10px;padding:9px 14px;font-weight:600;font-size:.88rem;transition:all .15s}
+.btn:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+.btn.go{background:linear-gradient(135deg,var(--accent),#06b386);color:#04150f;border:none;box-shadow:0 6px 22px rgba(0,212,160,.3)}
+.btn.go:hover:not(:disabled){color:#04150f;transform:translateY(-1px)}
+.btn:disabled{opacity:.4;cursor:default}
+.rise{animation:rise .4s cubic-bezier(.2,.8,.3,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.bar{height:6px;border-radius:6px;background:var(--surface2);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--yellow));border-radius:6px;transition:width .35s}
+.back{margin-bottom:12px}
+.big{font-size:clamp(1.8rem,7vw,2.8rem);font-weight:700;letter-spacing:-1px;text-align:center;margin:6px 0 10px;font-family:var(--mono)}
+.base{color:var(--accent)}.exp{color:var(--yellow)}
+sup{font-size:.62em;vertical-align:.55em;line-height:0}
+.step{padding:12px 14px;border:1px solid var(--border);border-radius:12px;background:var(--surface2);margin-bottom:10px}
+.step.new{animation:rise .45s cubic-bezier(.2,.8,.3,1) both;border-color:var(--accent-line)}
+.step .math{font-family:var(--mono);font-size:1.2rem;margin:6px 0;overflow-x:auto;white-space:nowrap}
+.tag{display:inline-block;font-family:var(--mono);font-size:.66rem;letter-spacing:1px;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:4px}
+.ok{color:var(--accent)}.ko{color:var(--red)}.y{color:var(--yellow)}.p{color:var(--purple)}.b{color:var(--blue)}
+.cancel{text-decoration:line-through;color:var(--text3)}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;gap:2px;margin:0 6px}
+.frac .l{height:2px;width:100%;background:var(--text2)}
+table.pt{border-collapse:collapse;font-family:var(--mono);margin:6px 0}
+table.pt td{padding:5px 12px;border-bottom:1px solid var(--border)}
+table.pt tr.n{animation:rise .4s both}
+.nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}.sp{flex:1}
+/* comma widget */
+.cw{background:var(--surface2);border:1px dashed var(--accent-line);border-radius:12px;padding:14px;text-align:center;margin-bottom:10px}
+.cw .num{font-family:var(--mono);font-size:clamp(1.6rem,7vw,2.4rem);letter-spacing:2px;margin:8px 0;overflow-x:auto;white-space:nowrap}
+.cw .num .z{color:var(--text3)}
+.cw .comma{display:inline-block;color:var(--yellow);font-weight:700;animation:pop .35s}
+@keyframes pop{0%{transform:translateY(-14px) scale(1.6);opacity:.3}100%{transform:none;opacity:1}}
+.cw .cnt{font-family:var(--mono);color:var(--text2);font-size:.9rem;margin-bottom:8px}
+/* practice */
+.hud{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.pill{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:6px 12px;text-align:center;min-width:80px}
+.pill .l{font-size:.55rem;color:var(--text2);text-transform:uppercase;letter-spacing:1px}
+.pill .v{font-family:var(--mono);font-weight:700}
+.line{font-family:var(--mono);font-size:clamp(1.15rem,4.6vw,1.7rem);line-height:2.4;text-align:center;margin:10px 0 14px}
+.slot{display:inline-flex;align-items:center;justify-content:center;min-width:2.8ch;height:1.9em;padding:0 .4em;margin:0 .15em;border:2px dashed var(--text3);border-radius:10px;background:var(--bg);font-family:var(--mono);font-size:inherit;font-weight:700;vertical-align:middle;transition:all .15s}
+.slot.act{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-dim)}
+.slot.full{border-style:solid;border-color:var(--purple);color:var(--text)}
+.slot.ok{border-color:var(--accent);background:var(--accent-dim);color:var(--accent);animation:pulse .6s}
+.slot.ko{border-color:var(--red);background:var(--red-dim);color:var(--red);animation:shake .4s}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(0,212,160,.7)}100%{box-shadow:0 0 0 18px rgba(0,212,160,0)}}
+@keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+.bank{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:14px;border:1px dashed var(--border);border-radius:14px;background:var(--surface2);margin-bottom:12px;min-height:70px}
+.tile{font-family:var(--mono);font-weight:700;font-size:1.15rem;background:var(--surface);border:1px solid var(--accent-line);border-radius:10px;padding:8px 14px;min-width:46px;transition:transform .12s,opacity .15s;animation:rise .35s both}
+.tile:hover:not(.used){transform:translateY(-3px);border-color:var(--accent)}
+.tile.used{opacity:.18;pointer-events:none}
+.msg{min-height:26px;text-align:center;font-weight:600;margin-bottom:8px}
+.banner{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:60}
+.banner div{font-family:var(--mono);font-weight:700;font-size:clamp(2rem,11vw,4rem);color:var(--accent);text-shadow:0 0 30px var(--accent);animation:bn 1.3s ease-out forwards;text-align:center}
+@keyframes bn{0%{opacity:0;transform:scale(.4)}20%{opacity:1;transform:scale(1.15)}70%{opacity:1;transform:scale(1)}100%{opacity:0;transform:translateY(-30px)}}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:55}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<div class="top"><div class="brand" id="home"><div class="orb"></div><span>Práctica de Mates</span></div><div class="wal"><button class="snd" id="snd" aria-label="Sonido">🔊</button><span class="chip" id="lv">Nv 1</span><span class="chip" id="xp">0 XP</span></div></div>
+<main id="app"></main>
+<canvas id="fx"></canvas>
+<script>
+const $=s=>document.querySelector(s);
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const MINUS="−",S=n=>n<0?MINUS+(-n):String(n);
+const sup=n=>`<sup>${S(n)}</sup>`,pw=(a,n)=>`${a}${sup(n)}`;
+const thou=s=>s.replace(/\B(?=(\d{3})+(?!\d))/g,".");
+const fN=n=>thou(String(n));
+function dec(c,e){let[i,f=""]=c.split(",");const d=i+f,pos=i.length+e;let out;
+  if(pos<=0)out="0,"+"0".repeat(-pos)+d;else if(pos>=d.length)out=d+"0".repeat(pos-d.length);else out=d.slice(0,pos)+","+d.slice(pos);
+  let[ii,ff]=out.split(",");ii=ii.replace(/^0+(?=\d)/,"");if(ff!==undefined)ff=ff.replace(/0+$/,"");return thou(ii)+(ff?","+ff:"")}
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let store={xp:0,mute:false};try{Object.assign(store,JSON.parse(localStorage.getItem("mathPractica")||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem("mathPractica",JSON.stringify(store))}catch(e){}};
+const lvl=()=>Math.floor(store.xp/100)+1;
+function paint(){$("#xp").textContent=store.xp+" XP";$("#lv").textContent="Nv "+lvl();$("#snd").textContent=store.mute?"🔇":"🔊"}
+function addXP(n){const l=lvl();store.xp+=n;save();paint();if(lvl()>l){banner("NIVEL "+lvl());tone([523,659,784,1047],.18)}}
+$("#snd").onclick=()=>{store.mute=!store.mute;save();paint()};
+/* sonido y efectos */
+let AC=null;function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==="suspended")AC.resume();return AC}
+function tone(fs,d,type){const c=ac();if(!c||store.mute)return;fs.forEach((f,i)=>{const t=c.currentTime+i*d*.55,o=c.createOscillator(),g=c.createGain();o.type=type||"triangle";o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.12,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.03)})}
+const SFX={tap:()=>tone([700],.05,"square"),ok:()=>tone([523,659,784],.16),ko:()=>tone([230,170],.25,"sawtooth"),step:()=>tone([880],.07,"sine"),win:()=>tone([523,659,784,1047,1319],.2)};
+const cv=$("#fx"),cx=cv.getContext("2d");let P=[],raf=0;const COL=["#00d4a0","#6ffdd6","#f5c542","#9d7bff","#ff4d6a","#4da3ff"];
+function fit(){cv.width=innerWidth;cv.height=innerHeight}fit();addEventListener("resize",fit);
+function confetti(n){if(reduce)return;for(let i=0;i<n;i++)P.push({x:Math.random()*innerWidth,y:-10-Math.random()*200,vx:(Math.random()-.5)*3,vy:2+Math.random()*3,l:140+Math.random()*80,s:5+Math.random()*6,c:COL[i%6],r:Math.random()*6,vr:(Math.random()-.5)*.3});if(!raf)raf=requestAnimationFrame(fr)}
+function fr(){cx.clearRect(0,0,cv.width,cv.height);P=P.filter(p=>p.l>0&&p.y<innerHeight+20);for(const p of P){p.vy+=.05;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.l--;cx.save();cx.globalAlpha=Math.min(1,p.l/30);cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/3,p.s,p.s*.6);cx.restore()}raf=P.length?requestAnimationFrame(fr):0;if(!raf)cx.clearRect(0,0,cv.width,cv.height)}
+function banner(t){const b=document.createElement("div");b.className="banner";b.innerHTML="<div>"+t+"</div>";document.body.appendChild(b);setTimeout(()=>b.remove(),1300);confetti(120)}
+document.addEventListener("click",e=>{ac();if(e.target.closest(".btn,.tile,.slot"))SFX.tap()},true);
+
+/* ================= GENERADORES DE EJERCICIOS ================= */
+const ex_=(title,line,ans,extra,why)=>({title,line,ans:ans.map(String),extra:extra.map(String),why});
+const AS=[2,3,4,5,10];
+function gCalc(){let a,n;do{a=pick(AS);n=rnd(2,6)}while(a**n>1e6);
+  const f=Array(Math.min(n,4)).fill(a).join(" · ")+(n>4?" · …":"");
+  return ex_("Calcula la potencia",`${pw(a,n)} = {0}`,[fN(a**n)],[fN(a*n),fN(n**a),fN(a**(n+1)),fN(a**(n-1))],[`Multiplicamos el ${a} por sí mismo ${n} veces: ${f}`,`<b>${pw(a,n)} = ${fN(a**n)}</b>`,`⚠️ No es ${a}·${n}=${a*n}: el exponente cuenta las veces, no multiplica.`])}
+function gProd(){let a,m,n;const neg=Math.random()<.4;
+  do{a=pick([2,3,5,10]);m=neg?-rnd(1,5):rnd(1,6);n=rnd(2,7)}while(a**Math.abs(m+n)>1e6);
+  const e=m+n,v=fN(a**Math.abs(e));
+  const line=`${pw(a,m)} · ${pw(a,n)} = ${a}<sup>{0}</sup> = ${e>=0?"{1}":"1/{1}"}`;
+  return ex_("Multiplica potencias de la misma base",line,[S(e),v],[S(m*n),S(Math.abs(m)+n),S(e+1),S(e-1),fN(a**(Math.abs(e)+1)),fN(a*Math.abs(e))],[`Misma base ${a} → <b>se suman los exponentes</b>`,`${S(m)} + ${S(n)} = <b>${S(e)}</b>`,e>=0?`${pw(a,e)} = ${v}`:`Exponente negativo → ${pw(a,e)} = 1/${pw(a,-e)} = 1/${v}`])}
+function gQuot(){let a,m,n;do{a=pick([2,3,5,10]);m=rnd(1,7);n=rnd(1,7)}while(m===n||a**Math.abs(m-n)>1e6);
+  const e=m-n,v=fN(a**Math.abs(e));
+  const line=`${pw(a,m)} : ${pw(a,n)} = ${a}<sup>{0}</sup> = ${e>=0?"{1}":"1/{1}"}`;
+  return ex_(e<0?"Divide: ¡sale exponente negativo!":"Divide potencias de la misma base",line,[S(e),v],[S(m+n),S(n-m)===S(e)?S(e+1):S(n-m),S(e+1),S(e-1),fN(a**(Math.abs(e)+1)),fN(a*Math.abs(e))],[`Misma base ${a} → <b>se restan los exponentes</b>`,`${m} − ${n} = <b>${S(e)}</b>`,e>=0?`${pw(a,e)} = ${v}`:`Exponente negativo → ${pw(a,e)} = 1/${pw(a,-e)} = 1/${v}`])}
+function gPow(){let a,m,n;const neg=Math.random()<.35;do{a=pick([2,3,5,10]);m=neg?-rnd(1,3):rnd(2,4);n=rnd(2,3)}while(a**Math.abs(m*n)>1e6);
+  const e=m*n,v=fN(a**Math.abs(e));
+  return ex_("Potencia de una potencia",`(${pw(a,m)})<sup>${n}</sup> = ${a}<sup>{0}</sup> = ${e>=0?"{1}":"1/{1}"}`,[S(e),v],[S(m+n),S(-e),S(e+1),S(e-1),fN(a**Math.abs(m+n)),fN(a*Math.abs(e))],[`Potencia de potencia → <b>se multiplican los exponentes</b>`,`${S(m)} · ${n} = <b>${S(e)}</b>`,e>=0?`${pw(a,e)} = ${v}`:`${pw(a,e)} = 1/${pw(a,-e)} = 1/${v}`])}
+function gZero(){if(Math.random()<.5){const a=pick([7,12,25,100,3,9]);return ex_("Exponente cero",`${a}<sup>0</sup> = {0}`,["1"],["0",String(a),"−1",String(a*2)],[`Todo número (≠ 0) elevado a 0 vale <b>1</b>`,`Porque ${a}⁰ = ${a}¹ : ${a}¹ = 1`])}
+  const a=pick([2,3,5,10]),m=rnd(2,5);return ex_("Exponentes opuestos",`${pw(a,m)} · ${pw(a,-m)} = ${a}<sup>{0}</sup> = {1}`,["0","1"],[String(m),S(-m),String(2*m),String(a)],[`Misma base: se suman ${m} + (${S(-m)}) = <b>0</b>`,`${a}⁰ = <b>1</b>`])}
+function gNeg(){const t=rnd(1,2);if(t===1){const a=pick([2,3,4,5,10]),n=rnd(1,4);return ex_("Exponente negativo = invertir",`${pw(a,-n)} = 1/{0}`,[fN(a**n)],[fN(a*n),"−"+fN(a**n),fN(a**(n+1)),fN(a**(n-1)||2)],[`Exponente negativo → <b>1 dividido entre la potencia con exponente positivo</b>`,`${pw(a,-n)} = 1/${pw(a,n)} = 1/${fN(a**n)}`])}
+  const n=rnd(2,6);return ex_("Potencias de 10 negativas",`10${sup(-n)} = 0,{0}`,["0".repeat(n-1)+"1"],["0".repeat(n)+"1","0".repeat(n-2)+"1","1"+"0".repeat(n-1),"1"+"0".repeat(n)],[`10${sup(-n)} = 1/10${sup(n)} = 1/${fN(10**n)}`,`Un 1 en la posición ${n} decimal: <b>0,${"0".repeat(n-1)}1</b>`,`(${n-1} ceros después de la coma, y luego el 1)`])}
+function gSign(){const k=rnd(1,2);if(k===1){const b=pick([2,3,4,5,10]),n=rnd(2,5),neg=Math.random()<.8;const v=(neg?-b:b)**n;
+  return ex_("Signo de la potencia",`(${neg?MINUS:""}${b})${sup(n)} = {0}`,[S(v)],[S(-v),S(Math.abs(v)*0+b*n*(v<0?-1:1)),S(neg?-b*n:b*n),S(v>0?v+1:v-1)],[neg?`Base negativa: exponente <b>${n%2?"impar → resultado negativo":"par → resultado positivo"}</b>`:"Base positiva: el resultado siempre es positivo",`(${neg?MINUS:""}${b})${sup(n)} = <b>${S(v)}</b>`])}
+  const a=pick([2,3,4,5]),n=rnd(2,4),v=-(a**n);return ex_("¡Sin paréntesis!",`${MINUS}${a}${sup(n)} = {0}`,[S(v)],[S(-v),S(-a*n),S(a*n),S(v+1)],[`Sin paréntesis el signo menos <b>no se eleva</b>: queda −(${a}${sup(n)})`,`${MINUS}${a}${sup(n)} = −${fN(a**n)}`])}
+function gComb(){let a,m,n,k;do{a=pick([2,3,5,10]);m=rnd(1,6);n=rnd(1,6);k=rnd(1,8)}while(m+n===k);
+  const e=m+n-k;return ex_("Combina las propiedades",`${pw(a,m)} · ${pw(a,n)} : ${pw(a,k)} = ${a}<sup>{0}</sup>`,[S(e)],[S(m+n+k),S(m*n-k),S(k-m-n),S(e+1),S(e-1)],[`Primero se suman los de arriba: ${m} + ${n} = ${m+n}`,`Luego se restan: ${m+n} − ${k} = <b>${S(e)}</b>`,e<0?`(Exponente negativo → es una fracción 1/${a}${sup(-e)})`:"✔"]) }
+const COEF=["1,2","4,5","6,8","9,3","2","7","3,14","8,64","5,07","1,6","2,5"];
+function gBig(){const c=pick(COEF),e=rnd(3,9);return ex_("Pasa a notación científica (número grande)",`${dec(c,e)} = {0} · 10<sup>{1}</sup>`,[c,String(e)],[dec(c,1),dec(c,-1),String(e+1),String(e-1),S(-e)],[`Movemos la coma <b>hacia la izquierda</b> hasta dejar una sola cifra delante: <b>${c}</b>`,`La hemos movido ${e} lugares → exponente <b>+${e}</b>`,`${dec(c,e)} = <b>${c} · 10${sup(e)}</b>`])}
+function gSmall(){const c=pick(COEF),e=rnd(2,8);return ex_("Pasa a notación científica (número pequeño)",`${dec(c,-e)} = {0} · 10<sup>{1}</sup>`,[c,S(-e)],[dec(c,1),dec(c,-1),String(e),S(-(e+1)),S(-(e-1))],[`Movemos la coma <b>hacia la derecha</b> hasta pasar la primera cifra distinta de 0: <b>${c}</b>`,`La hemos movido ${e} lugares → exponente <b>${S(-e)}</b> (¡negativo, porque el número es pequeño!)`,`${dec(c,-e)} = <b>${c} · 10${sup(-e)}</b>`])}
+function gToDec(){const c=pick(COEF),e=pick([-7,-6,-5,-4,-3,-2,2,3,4,5,6,7]);const r=dec(c,e);
+  return ex_("Pasa a número decimal",`${c} · 10${sup(e)} = {0}`,[r],[dec(c,e+1),dec(c,e-1),dec(c,-e),dec(c,e+2)],[`Exponente ${S(e)}: movemos la coma <b>${e>0?"a la derecha":"a la izquierda"}</b> ${Math.abs(e)} lugares`,`${c} · 10${sup(e)} = <b>${r}</b>`])}
+function gAdjust(){const c=pick(["4,5","2,3","7,8","1,25","6,2","3,5"]),e=pick([-6,-4,-3,-2,2,3,5,7]);
+  if(Math.random()<.5){return ex_("Ajusta el coeficiente (¡raro!)",`${dec(c,1)} · 10${sup(e)} = {0} · 10<sup>{1}</sup>`,[c,S(e+1)],[dec(c,2),dec(c,-1),S(e-1),S(e),S(-e)],[`${dec(c,1)} no está entre 1 y 10 → movemos la coma 1 lugar a la izquierda: <b>${c}</b>`,`Para compensar, el exponente <b>sube 1</b>: ${S(e)} + 1 = <b>${S(e+1)}</b>`])}
+  return ex_("Ajusta el coeficiente (¡raro!)",`${dec(c,-1)} · 10${sup(e)} = {0} · 10<sup>{1}</sup>`,[c,S(e-1)],[dec(c,1),dec(c,-2),S(e+1),S(e),S(-e)],[`${dec(c,-1)} es menor que 1 → movemos la coma 1 lugar a la derecha: <b>${c}</b>`,`Para compensar, el exponente <b>baja 1</b>: ${S(e)} − 1 = <b>${S(e-1)}</b>`])}
+function gProdNC(){let a,b,m,n;do{a=rnd(2,9);b=rnd(2,9);m=rnd(-6,8);n=rnd(-6,8)}while(a*b<10||m+n===0);
+  const ab=a*b,c=dec(String(ab),-1),e=m+n;
+  return ex_("Multiplica en notación científica",`(${a} · 10${sup(m)}) · (${b} · 10${sup(n)}) = ${ab} · 10<sup>{0}</sup> = {1} · 10<sup>{2}</sup>`,[S(e),c,S(e+1)],[S(m*n),S(e-1),dec(String(ab),1),String(ab),S(e+2)],[`Coeficientes: ${a} · ${b} = <b>${ab}</b>`,`Exponentes: ${S(m)} + ${S(n)} = <b>${S(e)}</b>`,`${ab} ≥ 10 → lo ajustamos: ${ab} = ${c} · 10, y el exponente sube 1: <b>${c} · 10${sup(e+1)}</b>`])}
+const QP=[[6,4,"1,5"],[9,2,"4,5"],[8,5,"1,6"],[3,6,"0,5"],[2,5,"0,4"],[7,2,"3,5"],[1,4,"0,25"],[9,6,"1,5"],[5,4,"1,25"],[4,8,"0,5"]];
+function gQuotNC(){const[a,b,q]=pick(QP);let m,n;do{m=rnd(-4,9);n=rnd(-4,9)}while(m===n);const e=m-n;
+  const head=`(${a} · 10${sup(m)}) : (${b} · 10${sup(n)})`;
+  if(parseFloat(q.replace(",","."))>=1)return ex_("Divide en notación científica",`${head} = {0} · 10<sup>{1}</sup>`,[q,S(e)],[String(a*b),S(m*n),S(e+1),S(n-m)===S(e)?S(e-1):S(n-m),dec(q,1)],[`Coeficientes: ${a} : ${b} = <b>${q}</b>`,`Exponentes: ${S(m)} − ${S(n)} = <b>${S(e)}</b>`,`<b>${q} · 10${sup(e)}</b>`]);
+  const adj=dec(q,1);return ex_("Divide y ajusta (¡raro!)",`${head} = {0} · 10<sup>{1}</sup> = {2} · 10<sup>{3}</sup>`,[q,S(e),adj,S(e-1)],[String(a*b),S(m*n),S(e+1),dec(q,-1),S(e-2)],[`Coeficientes: ${a} : ${b} = <b>${q}</b>`,`Exponentes: ${S(m)} − ${S(n)} = <b>${S(e)}</b>`,`${q} < 1 → movemos la coma a la derecha: <b>${adj}</b>, y el exponente baja 1: <b>${S(e-1)}</b>`])}
+function gSumNC(){const a=rnd(1,8),b=rnd(1,9),m=rnd(-4,8);const bd=dec(String(b),-1),tot=dec(String(a*10+b),-1);
+  return ex_("Suma igualando exponentes",`${a} · 10${sup(m)} + ${b} · 10${sup(m-1)} = ${a} · 10${sup(m)} + {0} · 10${sup(m)} = {1} · 10${sup(m)}`,[bd,tot],[String(b),dec(String(b),-2),String(a+b),dec(String(a*10+b),-2),dec(String(a*10+b),0)],[`Para sumar hace falta el <b>mismo exponente</b>: ${b} · 10${sup(m-1)} = ${bd} · 10${sup(m)} (la coma salta 1 lugar a la izquierda)`,`Ahora se suman los coeficientes: ${a} + ${bd} = <b>${tot}</b>`,`<b>${tot} · 10${sup(m)}</b>`])}
+
+const PRACT={calc:["⚡","Calcular potencias",gCalc],prod:["✖️","Multiplicar potencias",gProd],quot:["➗","Dividir potencias",gQuot],pow:["🪜","Potencia de potencia",gPow],zero:["1️⃣","Exponente 0",gZero],neg:["🔻","Exponente negativo",()=>Math.random()<.35?gZero():gNeg()],sign:["➖","Signo de la potencia",gSign],comb:["🧩","Combinadas",gComb],
+ big:["🔼","Pasar a NC: grandes",gBig],small:["🔽","Pasar a NC: pequeños",gSmall],dec:["🔢","NC a decimal",gToDec],adj:["🔧","Ajustar coeficiente",gAdjust],pnc:["✖️","Multiplicar en NC",gProdNC],qnc:["➗","Dividir en NC",gQuotNC],snc:["➕","Sumar en NC",gSumNC]};
+const POT=["calc","prod","quot","pow","zero","neg","sign","comb"],NC=["big","small","dec","adj","pnc","qnc","snc"];
+
+/* ================= LECCIONES PASO A PASO ================= */
+const base=(a)=>`<span class="base">${a}</span>`;
+function lPotencia(){const a=pick([2,3,4,5,6]),n=pick([3,4,5]);const fs=Array(n).fill(a).join(" · ");let acc=a,ch=String(a);for(let i=1;i<n;i++){ch+=` → ×${a} = ${acc*a}`;acc*=a}
+  return{title:"¿Qué es una potencia?",steps:[`<span class="tag">Idea</span><div>Una <b>potencia</b> es una forma corta de multiplicar un número por sí mismo varias veces.</div><div class="big"><span class="base">${a}</span><sup class="exp">${n}</sup></div>`,
+  `<span class="tag">Las partes</span><div><span class="base"><b>${a}</b> = base</span>: el número que se repite.<br><span class="exp"><b>${n}</b> = exponente</span>: ¡cuántas veces se repite!</div>`,
+  `<span class="tag">Se lee</span><div class="math">${pw(a,n)} = ${fs}</div><div class="mut">${n} veces el ${a}.</div>`,
+  `<span class="tag">Se calcula</span><div class="math">${ch}</div><div>Resultado: <b class="ok">${fN(a**n)}</b></div>`,
+  `<span class="tag">⚠️ Cuidado</span><div>${pw(a,n)} <b class="ko">NO</b> es ${a}·${n} = ${a*n}. El exponente <b>cuenta veces</b>, no multiplica.</div>`]}}
+function lProd(){let a,m,n;do{a=pick([2,3,5]);m=rnd(2,4);n=rnd(2,4)}while(a**(m+n)>1e5);const R=k=>Array(k).fill(a).join(" · ");
+  return{title:"Multiplicar potencias de la misma base",steps:[`<span class="tag">Reto</span><div class="math">${pw(a,m)} · ${pw(a,n)} = ?</div><div class="mut">Misma base (${a}). ¿Hay truco para no calcular todo?</div>`,
+  `<span class="tag">Escribimos cada una</span><div class="math">(${R(m)}) · (${R(n)})</div>`,
+  `<span class="tag">Contamos</span><div class="math">${m} + ${n} = <span class="y">${m+n}</span> veces el ${a}</div>`,
+  `<span class="tag">Regla</span><div>Misma base → <b>se suman los exponentes</b></div><div class="math">a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup></div>`,
+  `<span class="tag">Resultado</span><div class="math">${pw(a,m)} · ${pw(a,n)} = ${pw(a,m+n)} = <span class="ok">${fN(a**(m+n))}</span></div>`]}}
+function lQuot(){let a,m,n;do{a=pick([2,3,5]);m=rnd(2,5);n=rnd(2,5)}while(m===n);const k=Math.min(m,n),mk=(c,keep)=>Array(c).fill(0).map((_,i)=>i<k?`<span class="cancel">${a}</span>`:String(a)).join(" · ");
+  const e=m-n;return{title:"Dividir potencias de la misma base",steps:[`<span class="tag">Reto</span><div class="math">${pw(a,m)} : ${pw(a,n)} = ?</div>`,
+  `<span class="tag">Fracción con todos los factores</span><div class="math"><span class="frac"><span>${Array(m).fill(a).join(" · ")}</span><span class="l"></span><span>${Array(n).fill(a).join(" · ")}</span></span></div>`,
+  `<span class="tag">Tachamos los que se repiten arriba y abajo</span><div class="math"><span class="frac"><span>${mk(m)}</span><span class="l"></span><span>${mk(n)}</span></span></div><div class="mut">Se van ${k} factores de cada lado.</div>`,
+  e>0?`<span class="tag">Quedan arriba</span><div class="math">${m} − ${n} = <span class="y">${e}</span> factores → ${pw(a,e)} = <span class="ok">${fN(a**e)}</span></div>`:`<span class="tag">Quedan ABAJO</span><div class="math"><span class="frac"><span>1</span><span class="l"></span><span>${pw(a,-e)}</span></span> = ${pw(a,e)}</div><div>¡Un exponente <b class="ko">negativo</b> es una fracción!  = 1/${fN(a**-e)}</div>`,
+  `<span class="tag">Regla</span><div>Misma base → <b>se restan los exponentes</b></div><div class="math">a<sup>m</sup> : a<sup>n</sup> = a<sup>m−n</sup></div>`]}}
+function lPot(){let a,m,n;do{a=pick([2,3,5]);m=rnd(2,3);n=rnd(2,4)}while(a**(m*n)>1e6);
+  return{title:"Potencia de una potencia",steps:[`<span class="tag">Reto</span><div class="math">(${pw(a,m)})<sup>${n}</sup> = ?</div>`,
+  `<span class="tag">Significa repetir ${n} veces</span><div class="math">${Array(n).fill(pw(a,m)).join(" · ")}</div>`,
+  `<span class="tag">Misma base → sumamos</span><div class="math">${Array(n).fill(m).join(" + ")} = <span class="y">${m*n}</span></div>`,
+  `<span class="tag">Atajo</span><div class="math">${m} · ${n} = ${m*n}</div><div>Potencia de potencia → <b>se multiplican los exponentes</b></div><div class="math">(a<sup>m</sup>)<sup>n</sup> = a<sup>m·n</sup></div>`,
+  `<span class="tag">Resultado</span><div class="math">(${pw(a,m)})<sup>${n}</sup> = ${pw(a,m*n)} = <span class="ok">${fN(a**(m*n))}</span></div>`]}}
+function lNeg(){const a=pick([2,3,10]);const rows=[];for(let k=4;k>=-3;k--){const v=k>=0?fN(a**k):`1/${fN(a**-k)}`+(a===10?` = ${dec("1",k)}`:"");rows.push([k,v])}
+  const tbl=i=>`<table class="pt">${rows.slice(0,i+1).map((r,j)=>`<tr class="${j===i?"n":""}"><td>${pw(a,r[0])}</td><td>=</td><td class="${r[0]<0?"y":"ok"}">${r[1]}</td></tr>`).join("")}</table>`;
+  const cap=["Empezamos por un exponente grande.",`Cada vez que el exponente baja 1, el resultado se <b>divide entre ${a}</b>.`,`Seguimos dividiendo entre ${a}…`,`¡${pw(a,1)} = ${a}!`,`<b class="ok">${pw(a,0)} = 1</b> (${a} : ${a}). Todo número elevado a 0 vale 1.`,`Seguimos: ${pw(a,-1)} = 1 : ${a} = <b class="y">1/${a}</b>`,`${pw(a,-2)} = 1/${a**2}. Un exponente negativo <b>invierte</b>.`,`<b class="y">${pw(a,-3)} = 1/${pw(a,3)}</b> = 1/${a**3}. Regla: a<sup>−n</sup> = 1/a<sup>n</sup> (¡no es negativo!).`];
+  return{title:"Exponente cero y exponentes negativos",steps:rows.map((r,i)=>`<span class="tag">Patrón ${i+1}/${rows.length}</span><div>${cap[i]}</div>${tbl(i)}`)}}
+function lSign(){const b=pick([2,3,5]);const rows=[1,2,3,4,5].map(n=>[n,(-b)**n]);const tbl=i=>`<table class="pt">${rows.slice(0,i+1).map((r,j)=>`<tr class="${j===i?"n":""}"><td>(${MINUS}${b})${sup(r[0])}</td><td>=</td><td class="${r[1]<0?"ko":"ok"}">${S(r[1])}</td></tr>`).join("")}</table>`;
+  const cap=["Un solo factor negativo → negativo.","Dos negativos se multiplican → ¡positivo!","Tres: queda un signo suelto → negativo.","Cuatro: parejas → positivo.","Cinco: negativo otra vez."];
+  return{title:"El signo de una potencia",steps:[...rows.map((r,i)=>`<span class="tag">Signos ${i+1}/5</span><div>${cap[i]}</div>${tbl(i)}`),
+  `<span class="tag">Regla</span><div>Base negativa: exponente <b class="ok">par → +</b> · exponente <b class="ko">impar → −</b></div>`,
+  `<span class="tag">⚠️ Trampa</span><div class="math">(${MINUS}${b})² = <span class="ok">${b*b}</span> pero ${MINUS}${b}² = <span class="ko">${MINUS}${b*b}</span></div><div class="mut">Sin paréntesis el menos NO se eleva.</div>`]}}
+function lNCwhat(){const c=pick(["1,2","4,5","6,8","3,14"]),e=rnd(3,7);return{title:"¿Qué es la notación científica?",steps:[`<span class="tag">Idea</span><div>Sirve para escribir números <b>muy grandes o muy pequeños</b> de forma corta.</div><div class="big"><span class="y">a</span> · 10<sup class="exp">n</sup></div>`,
+  `<span class="tag">Condición</span><div>El coeficiente <b class="y">a</b> debe cumplir <b>1 ≤ a &lt; 10</b> (una sola cifra entera distinta de 0). El exponente <b>n</b> es un entero.</div>`,
+  `<span class="tag">¿Está bien escrito?</span><table class="pt"><tr><td>${c} · 10${sup(e)}</td><td class="ok">✔ correcto</td></tr><tr><td>${dec(c,1)} · 10${sup(e)}</td><td class="ko">✘ ${dec(c,1)} es ≥ 10</td></tr><tr><td>${dec(c,-1)} · 10${sup(e)}</td><td class="ko">✘ ${dec(c,-1)} es &lt; 1</td></tr></table>`,
+  `<span class="tag">El signo del exponente</span><div>Exponente <b class="ok">positivo</b> → número <b>grande</b> (≥ 10)<br>Exponente <b class="ko">negativo</b> → número <b>pequeño</b> (&lt; 1)<br><span class="mut">(el exponente negativo NO hace negativo el número)</span></div>`,
+  `<span class="tag">Ejemplos reales</span><div>Velocidad de la luz: <b>3 · 10⁵</b> km/s · Un átomo: <b>1 · 10${sup(-10)}</b> m · Población mundial: <b>8 · 10⁹</b></div>`]}}
+function commaW(cfg){return{widget:cfg}}
+function lBig(){const c=pick(COEF),e=rnd(3,7),n=dec(c,e);const d=n.replace(/\./g,"").replace(",","");const dg=n.replace(/\./g,"");
+  return{title:"Pasar un número grande a notación científica",steps:[`<span class="tag">Reto</span><div class="math">${n} = ? · 10<sup>?</sup></div>`,
+  `<span class="tag">Idea</span><div>Dejamos <b>una sola cifra</b> delante de la coma moviéndola a la izquierda. Cada salto cuenta <b class="y">+1</b> en el exponente.</div>`,
+  commaW({digits:dg.replace(",",""),pos:dg.includes(",")?dg.indexOf(","):dg.length,dir:-1,target:1,sign:1,done:`✔ ¡Listo! Con coma ${c} y ${e} saltos: <b class="ok">${c} · 10${sup(e)}</b>`}),
+  `<span class="tag">Resumen</span><div class="math">${n} = <span class="ok">${c} · 10${sup(e)}</span></div><div class="mut">Número grande → exponente positivo.</div>`]}}
+function lSmall(){const c=pick(COEF),e=rnd(2,7),n=dec(c,-e);const dg=n.replace(",","");
+  return{title:"Pasar un número pequeño a notación científica",steps:[`<span class="tag">Reto</span><div class="math">${n} = ? · 10<sup>?</sup></div>`,
+  `<span class="tag">Idea</span><div>Movemos la coma a la <b>derecha</b> hasta pasar la primera cifra que no sea 0. Cada salto cuenta <b class="ko">−1</b>.</div>`,
+  commaW({digits:dg,pos:1,dir:1,target:dg.search(/[1-9]/)+1,sign:-1,done:`✔ ¡Listo! <b class="ok">${c} · 10${sup(-e)}</b> (${e} saltos a la derecha → exponente negativo)`}),
+  `<span class="tag">Resumen</span><div class="math">${n} = <span class="ok">${c} · 10${sup(-e)}</span></div><div class="mut">Número pequeño → exponente negativo.</div>`]}}
+function lDec(){const c=pick(COEF),e=pick([-6,-5,-4,-3,3,4,5,6]),r=dec(c,e);const [i,f=""]=c.split(","),cd=i+f;
+  const cfg=e>0?{digits:cd+"0".repeat(Math.max(0,e-f.length)),pos:i.length,dir:1,target:i.length+e,sign:1}:{digits:"0".repeat(-e)+cd,pos:-e+i.length,dir:-1,target:1,sign:1};
+  cfg.done=`✔ ¡Listo! <b class="ok">${c} · 10${sup(e)} = ${r}</b>`;cfg.exp=e;
+  return{title:"De notación científica a número decimal",steps:[`<span class="tag">Reto</span><div class="math">${c} · 10${sup(e)} = ?</div>`,`<span class="tag">Idea</span><div>El exponente dice <b>cuántos lugares</b> hay que mover la coma: ${e>0?"<b>positivo → a la derecha</b> (se añaden ceros)":"<b>negativo → a la izquierda</b> (aparecen ceros delante)"}. Aquí ${Math.abs(e)} lugares.</div>`,commaW(cfg),`<span class="tag">Resumen</span><div class="math">${c} · 10${sup(e)} = <span class="ok">${r}</span></div>`]}}
+function lProdNC(){let a,b,m,n;do{a=rnd(2,9);b=rnd(2,9);m=rnd(-5,7);n=rnd(-5,7)}while(m+n===0||m===0||n===0);const ab=a*b,e=m+n;const adj=ab>=10;
+  const st=[`<span class="tag">Reto</span><div class="math">(${a} · 10${sup(m)}) · (${b} · 10${sup(n)}) = ?</div>`,`<span class="tag">Agrupamos</span><div class="math">(${a} · ${b}) · (10${sup(m)} · 10${sup(n)})</div><div class="mut">El orden no importa al multiplicar.</div>`,`<span class="tag">Coeficientes</span><div class="math">${a} · ${b} = <span class="y">${ab}</span></div>`,`<span class="tag">Potencias de 10 (misma base)</span><div class="math">10${sup(m)} · 10${sup(n)} = 10<sup>${S(m)} + ${S(n)}</sup> = 10${sup(e)}</div><div class="mut">Se suman los exponentes${(m<0||n<0)?" (¡con signo!)":""}.</div>`,`<span class="tag">Junto</span><div class="math">${ab} · 10${sup(e)}</div>`];
+  if(adj)st.push(`<span class="tag">¡Ajuste!</span><div>${ab} es ≥ 10, así que no es notación científica. ${ab} = ${dec(String(ab),-1)} · 10 → el exponente <b>sube 1</b>.</div><div class="math">${dec(String(ab),-1)} · 10${sup(e+1)}</div>`);
+  st.push(`<span class="tag">Resultado</span><div class="math ok">${adj?dec(String(ab),-1)+" · 10"+sup(e+1):ab+" · 10"+sup(e)}</div>`);return{title:"Multiplicar en notación científica",steps:st}}
+function lQuotNC(){const[a,b,q]=pick(QP);let m,n;do{m=rnd(-4,8);n=rnd(-4,8)}while(m===n);const e=m-n,small=parseFloat(q.replace(",","."))<1;
+  const st=[`<span class="tag">Reto</span><div class="math">(${a} · 10${sup(m)}) : (${b} · 10${sup(n)}) = ?</div>`,`<span class="tag">Separamos</span><div class="math">(${a} : ${b}) · (10${sup(m)} : 10${sup(n)})</div>`,`<span class="tag">Coeficientes</span><div class="math">${a} : ${b} = <span class="y">${q}</span></div>`,`<span class="tag">Potencias de 10 → restamos</span><div class="math">${S(m)} − (${S(n)}) = <span class="y">${S(e)}</span></div>`];
+  if(small)st.push(`<span class="tag">¡Ajuste!</span><div>${q} es menor que 1 → movemos la coma a la derecha: <b>${dec(q,1)}</b> y el exponente <b>baja 1</b>.</div><div class="math">${dec(q,1)} · 10${sup(e-1)}</div>`);
+  st.push(`<span class="tag">Resultado</span><div class="math ok">${small?dec(q,1)+" · 10"+sup(e-1):q+" · 10"+sup(e)}</div>`);return{title:"Dividir en notación científica",steps:st}}
+function lSumNC(){const a=rnd(1,8),b=rnd(1,9),m=rnd(-3,7),k=rnd(1,2);const bd=dec(String(b),-k),tot=dec(String(a*10**k+b),-k);
+  return{title:"Sumar en notación científica",steps:[`<span class="tag">Reto</span><div class="math">${a} · 10${sup(m)} + ${b} · 10${sup(m-k)} = ?</div><div class="mut">Los exponentes son distintos: no se puede sumar directamente.</div>`,
+  `<span class="tag">Igualamos exponentes</span><div>Escribimos el segundo con 10${sup(m)}: movemos la coma ${k} lugar${k>1?"es":""} a la izquierda y el exponente <b>sube ${k}</b>.</div><div class="math">${b} · 10${sup(m-k)} = ${bd} · 10${sup(m)}</div>`,
+  `<span class="tag">Ya podemos sumar</span><div class="math">(${a} + ${bd}) · 10${sup(m)}</div>`,`<span class="tag">Resultado</span><div class="math ok">${tot} · 10${sup(m)}</div>`]}}
+const LESS={potencia:["📘","¿Qué es una potencia?",lPotencia,"calc"],prod:["✖️","Multiplicar potencias",lProd,"prod"],quot:["➗","Dividir potencias",lQuot,"quot"],pot:["🪜","Potencia de potencia",lPot,"pow"],neg:["🔻","Exponente 0 y negativo",lNeg,"neg"],sign:["➖","Signo de las potencias",lSign,"sign"],
+ ncwhat:["🔬","¿Qué es la notación científica?",lNCwhat,"adj"],big:["🔼","Números grandes → NC",lBig,"big"],small:["🔽","Números pequeños → NC",lSmall,"small"],dec:["🔢","NC → decimal",lDec,"dec"],pnc:["✖️","Multiplicar en NC",lProdNC,"pnc"],qnc:["➗","Dividir en NC",lQuotNC,"qnc"],snc:["➕","Sumar en NC",lSumNC,"snc"]};
+const LP=["potencia","prod","quot","pot","neg","sign"],LN=["ncwhat","big","small","dec","pnc","qnc","snc"];
+
+/* ================= INTERFAZ ================= */
+const app=$("#app");$("#home").onclick=home;
+function home(){app.innerHTML=`<div class="rise"><h1>Mates <span>paso a paso</span></h1><p class="mut" style="margin:8px 0 4px">Aprende con animaciones y practica rellenando huecos con fichas. Cada vez sale un ejemplo distinto, ¡también con exponentes negativos y casos raros!</p></div>
+ <h2>🔋 Potencias</h2><div class="grid">${LP.map(k=>topicCard(k)).join("")}${practCard("comb")}</div>
+ <h2>🔬 Notación científica</h2><div class="grid">${LN.map(k=>topicCard(k)).join("")}</div>
+ <h2>🎲 Todo mezclado</h2><div class="row" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn go" data-p="mixpot">Práctica de potencias</button><button class="btn go" data-p="mixnc">Práctica de notación científica</button><button class="btn go" data-p="mixall">¡Todo!</button></div>`;
+ app.onclick=e=>{const b=e.target.closest("button[data-l],button[data-p]");if(!b)return;if(b.dataset.l)lesson(b.dataset.l);else practice(b.dataset.p)}}
+function topicCard(k){const[em,nm,,p]=LESS[k];return`<div class="card topic rise"><b>${em} ${nm}</b><div class="row"><button class="btn" data-l="${k}">📖 Aprender</button><button class="btn" data-p="${p}">✏️ Practicar</button></div></div>`}
+function practCard(k){const[em,nm]=PRACT[k];return`<div class="card topic rise"><b>${em} ${nm}</b><div class="row"><button class="btn" data-p="${k}">✏️ Practicar</button></div></div>`}
+
+/* lección */
+function lesson(id){const[em,nm,gen,pid]=LESS[id];let L,idx;
+  function newEx(){let prev=L&&L.key;let tries=0;do{L=gen();L.key=JSON.stringify(L.steps);tries++}while(L.key===prev&&tries<6);idx=0;draw()}
+  function draw(){const total=L.steps.length;
+    app.innerHTML=`<button class="btn back" id="b">← Inicio</button><div class="card${idx===0?" rise":""}"><div class="tag">${em} Lección</div><h2 style="margin:0 0 8px">${L.title}</h2><div class="bar" style="margin-bottom:12px"><i style="width:${(idx+1)/total*100}%"></i></div><div id="st"></div><div class="nav"><button class="btn go" id="nx">${idx<total-1?"Siguiente paso ▶":"Fin"}</button><button class="btn" id="pv" ${idx===0?"disabled":""}>◀</button><span class="sp"></span><button class="btn" id="ot">🔄 Otro ejemplo</button><button class="btn" id="pr">✏️ Practicar</button></div></div>`;
+    const box=$("#st");L.steps.slice(0,idx+1).forEach((s,i)=>{const d=document.createElement("div");d.className="step"+(i===idx?" new":"");const w=typeof s==="object"?s.widget:null;if(w){d.innerHTML=`<span class="tag">Hazlo tú: mueve la coma</span><div class="cw"></div>`;box.appendChild(d);widget(d.querySelector(".cw"),w)}else{d.innerHTML=s;box.appendChild(d)}});
+    $("#b").onclick=home;$("#ot").onclick=newEx;$("#pr").onclick=()=>practice(pid);
+    $("#nx").onclick=()=>{if(idx<total-1){idx++;SFX.step();draw();if(idx===total-1){confetti(50);SFX.ok()}}else{newEx()}};
+    $("#nx").textContent=idx<total-1?"Siguiente paso ▶":"🔄 Otro ejemplo";$("#pv").onclick=()=>{idx--;draw()}}
+  newEx()}
+function widget(el,c){let pos=c.pos,k=0;const need=Math.abs(c.target-c.pos);
+  function r(){const d=c.digits,out=[];for(let i=0;i<=d.length;i++){if(i===pos)out.push(`<span class="comma">,</span>`);if(i<d.length)out.push(`<span class="${(i<c.digits.search(/[1-9]/)&&c.dir>0)||(c.digits[i]==="0"&&((c.digits.length-i<=need&&c.dir<0&&false)))?"z":""}">${d[i]}</span>`)}
+    const done=k===need,ex=c.exp!==undefined?(c.exp>0?k:-k):c.sign*k;
+    el.innerHTML=`<div class="num">${out.join("")}</div><div class="cnt">Saltos: <b class="y">${k}</b> de ${need}${c.exp!==undefined?"":` · exponente: <b class="${ex<0?"ko":"ok"}">${S(ex)}</b>`}</div>${done?`<div class="rise ok">${c.done}</div>`:`<button class="btn go">${c.dir<0?"◀ Mover la coma":"Mover la coma ▶"}</button>`}`;
+    const b=el.querySelector("button");if(b)b.onclick=()=>{pos+=c.dir;k++;SFX.step();r();if(k===need){SFX.ok();confetti(40)}}}
+  r()}
+
+/* práctica */
+function practice(pid){const MIX={mixpot:POT,mixnc:NC,mixall:POT.concat(NC)};let streak=0,done=0,ex,tiles,slots,locked,attempts,solved;
+  const gen=()=>MIX[pid]?PRACT[pick(MIX[pid])][2]():PRACT[pid][2]();
+  const title=MIX[pid]?(pid==="mixpot"?"🔋 Potencias mezcladas":pid==="mixnc"?"🔬 NC mezclada":"🎲 Todo mezclado"):`${PRACT[pid][0]} ${PRACT[pid][1]}`;
+  function next(){ex=gen();const ex2=[...new Set(ex.extra.filter(x=>!ex.ans.includes(x)))].slice(0,Math.max(3,8-ex.ans.length));
+    tiles=shuffle(ex.ans.concat(ex2)).map((v,i)=>({id:i,v}));slots=ex.ans.map(()=>null);locked=ex.ans.map(()=>false);attempts=0;solved=false;window.__ex=ex;draw()}
+  function draw(){app.innerHTML=`<button class="btn back" id="b">← Inicio</button><div class="hud"><div class="pill"><div class="l">Racha</div><div class="v y" id="hs">🔥 ${streak}</div></div><div class="pill"><div class="l">Hechos</div><div class="v ok">${done}</div></div><span class="sp" style="flex:1"></span><span class="mut">${title}</span></div>
+   <div class="card rise"><div class="tag">${ex.title}</div><div class="line">${ex.line.replace(/\{(\d)\}/g,(m,i)=>`<button class="slot" data-i="${i}"></button>`)}</div><div class="mut" style="text-align:center;margin-bottom:6px">Toca una ficha para rellenar el hueco · toca un hueco para quitarla</div><div class="bank" id="bk">${tiles.map(t=>`<button class="tile" data-t="${t.id}">${t.v}</button>`).join("")}</div><div class="msg" id="ms"></div><div class="nav" style="justify-content:center"><button class="btn go" id="ck" disabled>Comprobar</button><button class="btn" id="sh">👁 Ver paso a paso</button></div><div id="wy"></div></div>`;
+    $("#b").onclick=home;$("#ck").onclick=check;$("#sh").onclick=showWhy;
+    app.querySelectorAll(".slot").forEach(s=>s.onclick=()=>{const i=+s.dataset.i;if(locked[i]||solved)return;if(slots[i]!=null){slots[i]=null;}else active=i;paintS()});
+    app.querySelectorAll(".tile").forEach(t=>t.onclick=()=>{if(solved)return;const id=+t.dataset.t;let i=(active!=null&&slots[active]==null&&!locked[active])?active:slots.findIndex((x,j)=>x==null&&!locked[j]);if(i<0)return;slots[i]=id;active=null;paintS()});active=null;paintS()}
+  let active=null;
+  function paintS(){app.querySelectorAll(".slot").forEach(s=>{const i=+s.dataset.i;const id=slots[i];s.textContent=id==null?"":tiles[id].v;s.classList.toggle("full",id!=null&&!locked[i]);s.classList.toggle("act",id==null&&i===(active!=null?active:slots.findIndex((x,j)=>x==null&&!locked[j])))});
+    app.querySelectorAll(".tile").forEach(t=>t.classList.toggle("used",slots.includes(+t.dataset.t)));$("#ck").disabled=slots.some(x=>x==null)||solved}
+  function check(){attempts++;let all=true;const wrong=[];slots.forEach((id,i)=>{const s=app.querySelector(`.slot[data-i="${i}"]`);if(locked[i])return;if(tiles[id].v===ex.ans[i]){locked[i]=true;s.classList.remove("full");s.classList.add("ok")}else{all=false;wrong.push(i);s.classList.add("ko")}});
+    if(all){solved=true;done++;const first=attempts===1;streak=first?streak+1:0;addXP(first?15:8);SFX.ok();confetti(first?90:40);if(first&&streak%5===0&&streak>0){banner("RACHA ×"+streak)}$("#ms").innerHTML=`<span class="ok">¡Correcto! ${first?"A la primera 🎯":"Bien corregido 👍"}</span>`;$("#ck").textContent="Siguiente ▶";$("#ck").disabled=false;$("#ck").onclick=next;showWhy();$("#hs").textContent="🔥 "+streak}
+    else{streak=0;SFX.ko();$("#ms").innerHTML=`<span class="ko">Casi… revisa los huecos rojos${attempts>=2?" · mira el paso a paso":""}</span>`;setTimeout(()=>{wrong.forEach(i=>{slots[i]=null});app.querySelectorAll(".slot.ko").forEach(s=>s.classList.remove("ko"));paintS()},750);$("#hs").textContent="🔥 0"}}
+  function showWhy(){$("#wy").innerHTML=`<div style="margin-top:12px">${ex.why.map((w,i)=>`<div class="step new" style="animation-delay:${reduce?0:i*.35}s"><span class="tag">Paso ${i+1}</span><div>${w}</div></div>`).join("")}</div>`}
+  next()}
+paint();home();
+</script>
+
+</body></html>
