@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Estudio Potencias y Notación Científica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0a0d12;--surface:#111620;--surface2:#161c28;--border:#1e2a3a;
+  --accent:#00d4a0;--accent-dim:rgba(0,212,160,.12);--accent-line:rgba(0,212,160,.3);
+  --red:#ff4d6a;--red-dim:rgba(255,77,106,.12);--yellow:#f5c542;--yellow-dim:rgba(245,197,66,.1);--purple:#9d7bff;
+  --text:#e8edf5;--text2:#7a8fa8;--text3:#3d5068;
+  --font:'Space Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(1200px 600px at 50% -10%,rgba(0,212,160,.06),transparent),var(--bg);color:var(--text);font-family:var(--font);font-size:16px;line-height:1.5;min-height:100vh}
+button{font-family:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:var(--surface);border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.02rem;letter-spacing:-.4px;min-width:0}
+.brand span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.orb{width:14px;height:14px;border-radius:50%;flex-shrink:0;background:radial-gradient(circle at 30% 30%,#6ffdd6,var(--accent));box-shadow:0 0 14px var(--accent)}
+.wallet{display:flex;align-items:center;gap:8px;background:var(--accent-dim);border:1px solid var(--accent-line);padding:5px 12px;border-radius:30px;flex-shrink:0}
+.wallet .amt{font-family:var(--mono);font-weight:700;color:var(--accent)}
+.wallet .lbl{font-size:.62rem;color:var(--text2);text-transform:uppercase;letter-spacing:1px}
+.nav{display:flex;gap:6px;padding:10px 16px;overflow-x:auto;border-bottom:1px solid var(--border);background:var(--bg);scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav button{flex-shrink:0;background:var(--surface2);border:1px solid var(--border);color:var(--text2);border-radius:10px;padding:8px 14px;font-weight:600;font-size:.82rem;cursor:pointer;transition:all .15s}
+.nav button:hover{border-color:var(--accent);color:var(--accent)}
+.nav button.on{background:var(--accent-dim);border-color:var(--accent-line);color:var(--accent)}
+main{max-width:920px;margin:0 auto;padding:20px 16px 80px}
+h2{font-size:1.2rem;font-weight:700;letter-spacing:-.3px;margin:22px 0 10px}
+.mut{color:var(--text2);font-size:.9rem}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.sp{flex:1}
+/* hero */
+.hero{text-align:center;padding:30px 0 10px}
+.hero h1{font-size:clamp(1.9rem,6vw,2.6rem);font-weight:700;letter-spacing:-1px;line-height:1.1}
+.hero h1 span{color:var(--accent)}
+.hero p{color:var(--text2);max-width:480px;margin:12px auto 0;font-size:.95rem}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:24px 0 10px}
+.big-btn{border:none;cursor:pointer;font-weight:700;padding:15px 28px;border-radius:14px;font-size:1.02rem;transition:transform .12s,box-shadow .2s}
+.big-btn.play{background:linear-gradient(135deg,var(--accent),#06b386);color:#04150f;box-shadow:0 8px 30px rgba(0,212,160,.35)}
+.big-btn.alt{background:var(--surface2);border:1px solid var(--border);color:var(--text)}
+.big-btn:active{transform:scale(.96)}
+.big-btn:disabled{opacity:.4;cursor:default}
+.stats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.pill{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:8px 14px;text-align:center;min-width:92px}
+.pill .l{font-size:.58rem;color:var(--text2);text-transform:uppercase;letter-spacing:1px}
+.pill .v{font-family:var(--mono);font-weight:700;font-size:1.1rem}
+.pill .v.g{color:var(--accent)}.pill .v.y{color:var(--yellow)}.pill .v.r{color:var(--red)}.pill .v.p{color:var(--purple)}
+.lvl{max-width:420px;margin:18px auto 0}
+.bar{height:6px;border-radius:6px;background:var(--surface2);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--yellow));border-radius:6px;transition:width .3s}
+/* mission cards */
+.mission{cursor:pointer;text-align:left;transition:border-color .15s,transform .12s,box-shadow .2s;display:flex;flex-direction:column;gap:6px}
+.mission:hover{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent-line),0 8px 24px rgba(0,212,160,.08);transform:translateY(-2px)}
+.mission b{font-size:.95rem;line-height:1.25}
+.mission .meta{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.72rem;color:var(--text2)}
+.mission .best{color:var(--accent)}
+.opts{display:flex;flex-direction:column;gap:8px;margin:6px 0 0}
+.toggle{display:flex;gap:10px;align-items:flex-start;background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:10px 12px;cursor:pointer;font-size:.88rem}
+.toggle input{accent-color:var(--accent);margin-top:4px;width:16px;height:16px}
+/* play */
+.hud{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.exit{background:var(--red-dim);border:1px solid rgba(255,77,106,.35);color:var(--red);border-radius:10px;padding:8px 14px;font-weight:700;font-size:.8rem;cursor:pointer}
+.timebar{height:5px;border-radius:5px;background:var(--surface2);overflow:hidden;margin-bottom:16px}
+.timebar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--accent),var(--yellow))}
+.timebar i.low{background:var(--red)}
+.q{font-size:clamp(1.05rem,3.4vw,1.3rem);font-weight:600;letter-spacing:-.2px;line-height:1.35;margin-bottom:14px;text-wrap:balance}
+.opt{position:relative;display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:13px 14px;margin-bottom:9px;cursor:pointer;transition:border-color .15s,background .15s,transform .1s}
+.opt .k{font-family:var(--mono);font-weight:700;font-size:.78rem;color:var(--text2);background:var(--bg);border:1px solid var(--border);border-radius:7px;min-width:26px;height:26px;display:grid;place-items:center;flex-shrink:0}
+.opt:hover:not(:disabled){border-color:var(--accent);transform:translateX(2px)}
+.opt.sel{border-color:var(--purple);background:rgba(157,123,255,.1)}
+.opt.ok{border-color:var(--accent);background:var(--accent-dim);box-shadow:0 0 18px rgba(0,212,160,.2)}
+.opt.ok .k{color:#04150f;background:var(--accent);border-color:var(--accent)}
+.opt.ko{border-color:var(--red);background:var(--red-dim);animation:shake .35s}
+.opt.ko .k{color:#fff;background:var(--red);border-color:var(--red)}
+.opt:disabled{cursor:default;color:var(--text)}
+@keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+.fb{margin-top:6px;padding:13px 14px;border-radius:12px;border:1px solid;font-size:.93rem}
+.fb.ok{background:var(--accent-dim);border-color:var(--accent-line)}
+.fb.ko{background:var(--red-dim);border-color:rgba(255,77,106,.35)}
+.fb b.t{font-family:var(--mono);font-size:.78rem;text-transform:uppercase;letter-spacing:1px}
+.fb.ok b.t{color:var(--accent)}.fb.ko b.t{color:var(--red)}
+.pop{position:fixed;pointer-events:none;font-family:var(--mono);font-weight:700;color:var(--accent);text-shadow:0 0 10px rgba(0,212,160,.6);animation:floatUp .9s ease-out forwards;z-index:50}
+@keyframes floatUp{from{opacity:1;transform:translateY(0) scale(1)}to{opacity:0;transform:translateY(-46px) scale(1.3)}}
+/* result */
+.res{text-align:center;padding:10px 0}
+.ring{width:150px;height:150px;margin:6px auto}
+.ring text{font-family:var(--mono);font-weight:700}
+.stars{font-size:1.6rem;letter-spacing:6px;margin:6px 0}
+.rev{text-align:left;margin-top:12px}
+.rev .tit{font-weight:600;margin-bottom:8px}
+/* cards */
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chip{background:var(--surface2);border:1px solid var(--border);color:var(--text2);border-radius:20px;padding:6px 12px;font-size:.8rem;font-weight:600;cursor:pointer}
+.chip.on{background:var(--accent-dim);border-color:var(--accent-line);color:var(--accent)}
+.flash{perspective:1200px;margin:14px 0}
+.flip{position:relative;height:280px;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.3,.8,.3,1);cursor:pointer}
+.flip.on{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border:1px solid var(--border);overflow:auto}
+.front{background:linear-gradient(160deg,var(--surface2),var(--surface));font-size:clamp(1.2rem,4vw,1.6rem);font-weight:700;letter-spacing:-.4px;box-shadow:0 0 0 1px var(--accent-line) inset}
+.back{background:linear-gradient(160deg,#0f2a26,var(--surface));transform:rotateY(180deg);font-size:1.02rem;line-height:1.55;border-color:var(--accent-line)}
+.hint{font-family:var(--mono);font-size:.68rem;color:var(--text3);margin-top:12px;font-weight:500;letter-spacing:1px;text-transform:uppercase}
+.sec{font-family:var(--mono);font-size:.66rem;color:var(--accent);letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;font-weight:700}
+/* dev */
+textarea{width:100%;min-height:150px;padding:13px;border-radius:12px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font:inherit;resize:vertical}
+textarea:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px var(--accent-dim)}
+.kw{display:inline-block;margin:3px 5px 3px 0;padding:4px 11px;border-radius:14px;font-size:.82rem;font-weight:600;border:1px solid var(--border)}
+.kw.has{background:var(--accent-dim);border-color:var(--accent-line);color:var(--accent)}
+.kw.no{background:var(--red-dim);border-color:rgba(255,77,106,.35);color:var(--red)}
+.model-ans{background:var(--yellow-dim);border:1px solid rgba(245,197,66,.3);padding:13px 14px;border-radius:12px;margin-top:12px;white-space:pre-line;font-size:.93rem}
+.mini{background:transparent;border:1px solid var(--border);color:var(--text2);border-radius:10px;padding:9px 14px;font-weight:600;font-size:.85rem;cursor:pointer}
+.mini:hover{border-color:var(--accent);color:var(--accent)}
+.hist p{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.8rem;color:var(--text2);padding:5px 0;border-bottom:1px solid var(--border)}
+
+/* ===== FX ===== */
+.bgfx{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.bgfx i{position:absolute;width:46vmax;height:46vmax;border-radius:50%;filter:blur(90px);opacity:.14;animation:drift 22s ease-in-out infinite alternate}
+.bgfx i:nth-child(1){background:var(--accent);left:-12vmax;top:-12vmax}
+.bgfx i:nth-child(2){background:var(--purple);right:-16vmax;top:30vh;animation-duration:28s;animation-delay:-8s}
+.bgfx i:nth-child(3){background:#1e6fff;left:20vw;bottom:-26vmax;animation-duration:34s;animation-delay:-14s;opacity:.1}
+@keyframes drift{to{transform:translate(8vmax,6vmax) scale(1.15)}}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:55}
+#app>*{animation:rise .38s cubic-bezier(.2,.8,.3,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.opt{animation:rise .4s cubic-bezier(.2,.8,.3,1) both}
+.opt:nth-child(2){animation-delay:.05s}.opt:nth-child(3){animation-delay:.1s}.opt:nth-child(4){animation-delay:.15s}
+.opt.ok{animation:pulseOk .7s}
+@keyframes pulseOk{0%{box-shadow:0 0 0 0 rgba(0,212,160,.7)}100%{box-shadow:0 0 0 20px rgba(0,212,160,0)}}
+.shake{animation:shake .38s!important}
+.bump{animation:bump .45s}
+@keyframes bump{40%{transform:scale(1.22)}}
+.hero h1 span{background:linear-gradient(90deg,#00d4a0,#6ffdd6,#9d7bff,#00d4a0);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 6s linear infinite}
+@keyframes shimmer{to{background-position:220% 0}}
+.big-btn.play{position:relative;overflow:hidden}
+.big-btn.play::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-120%);animation:shine 3.2s ease-in-out infinite}
+@keyframes shine{60%,100%{transform:translateX(120%)}}
+.big-btn:hover{transform:translateY(-2px)}
+.banner{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:60}
+.banner div{font-family:var(--mono);font-weight:700;font-size:clamp(2rem,11vw,4.2rem);color:var(--accent);text-shadow:0 0 30px var(--accent);animation:banner 1.5s ease-out forwards;text-align:center;line-height:1.1}
+.banner small{display:block;font-size:.3em;color:var(--yellow);text-shadow:none;letter-spacing:3px;margin-top:8px}
+@keyframes banner{0%{opacity:0;transform:scale(.4)}18%{opacity:1;transform:scale(1.18)}65%{opacity:1;transform:scale(1)}100%{opacity:0;transform:translateY(-34px) scale(1.06)}}
+.star{display:inline-block;animation:starpop .55s cubic-bezier(.2,1.5,.4,1) both;color:var(--yellow);text-shadow:0 0 14px rgba(245,197,66,.6)}
+@keyframes starpop{0%{transform:scale(0) rotate(-120deg);opacity:0}100%{transform:scale(1);opacity:1}}
+.fly{animation:fly .4s ease-in forwards!important}
+@keyframes fly{to{transform:translateX(110%) rotate(14deg);opacity:0}}
+.timebar i.low{animation:blink .5s infinite alternate}
+@keyframes blink{to{opacity:.45}}
+.snd{background:var(--surface2);border:1px solid var(--border);border-radius:10px;width:38px;height:34px;cursor:pointer;font-size:1rem}
+.snd:hover{border-color:var(--accent)}
+.flame{display:inline-block;animation:flick .9s ease-in-out infinite alternate}
+@keyframes flick{to{transform:scale(1.18) rotate(-6deg)}}
+.orb{animation:orbpulse 2.4s ease-in-out infinite}
+@keyframes orbpulse{50%{box-shadow:0 0 22px var(--accent),0 0 6px #6ffdd6}}
+
+/* ===== RESUMEN ===== */
+.emo{font-size:3.4rem;line-height:1;display:inline-block;animation:emobounce 1.8s ease-in-out infinite}
+@keyframes emobounce{50%{transform:translateY(-8px) rotate(-6deg) scale(1.08)}}
+.fl{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.fc{position:relative;min-height:96px;text-align:left;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px;cursor:pointer;font-size:.93rem;line-height:1.4;transition:border-color .15s,transform .12s}
+.fc:hover{border-color:var(--accent);transform:translateY(-2px)}
+.fc .ff{font-weight:700;display:flex;gap:8px;align-items:center}
+.fc .ff::after{content:"toca";font-family:var(--mono);font-size:.6rem;color:var(--text3);letter-spacing:1px;text-transform:uppercase;margin-left:auto}
+.fc .fb2{display:none}
+.fc.on{background:linear-gradient(160deg,#0f2a26,var(--surface));border-color:var(--accent-line);animation:flipin .4s}
+.fc.on .ff{display:none}.fc.on .fb2{display:block}
+@keyframes flipin{from{transform:rotateX(80deg);opacity:.2}to{transform:none;opacity:1}}
+.trick{background:linear-gradient(135deg,rgba(245,197,66,.1),var(--surface));border-color:rgba(245,197,66,.3);margin-top:16px;font-size:1rem}
+.ord{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.ordb{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:10px 14px;font-weight:600;font-size:.9rem;cursor:pointer;transition:all .15s}
+.ordb:hover:not(:disabled){border-color:var(--purple)}
+.ordb.good{background:var(--accent-dim);border-color:var(--accent);color:var(--accent);animation:pulseOk .6s}
+.ordb.bad{animation:shake .35s;border-color:var(--red)}
+.ordb .n{font-family:var(--mono);background:var(--accent);color:#04150f;border-radius:6px;padding:0 6px;margin-right:6px;font-size:.78rem}
+.vf{margin-bottom:10px}
+.vf .row{margin-top:10px}
+.vf .mini.right{background:var(--accent-dim);border-color:var(--accent);color:var(--accent)}
+.vf .mini.wrong{background:var(--red-dim);border-color:var(--red);color:var(--red);animation:shake .35s}
+.vfb{margin-top:8px;font-size:.9rem}
+.sumdone{margin:20px 0 6px}
+
+/* ===== V/F ===== */
+.vfcard{position:relative;min-height:230px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:12px;padding:26px 20px;touch-action:pan-y;transition:transform .25s,opacity .25s}
+.vfcard .big{font-size:3.2rem;line-height:1;animation:emobounce 1.8s ease-in-out infinite}
+.vfcard .st{font-size:clamp(1.15rem,4.2vw,1.55rem);font-weight:700;letter-spacing:-.3px;line-height:1.3;text-wrap:balance}
+.vfcard.out-r{transform:translateX(120%) rotate(12deg);opacity:0}
+.vfcard.out-l{transform:translateX(-120%) rotate(-12deg);opacity:0}
+.vfbtns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.vfbtn{border:none;border-radius:16px;padding:18px 10px;font-weight:700;font-size:1.1rem;cursor:pointer;transition:transform .12s,box-shadow .2s}
+.vfbtn:active{transform:scale(.95)}
+.vfbtn.t{background:linear-gradient(135deg,var(--accent),#06b386);color:#04150f;box-shadow:0 8px 24px rgba(0,212,160,.3)}
+.vfbtn.f{background:linear-gradient(135deg,var(--red),#d6334f);color:#fff;box-shadow:0 8px 24px rgba(255,77,106,.28)}
+.vfbtn:disabled{opacity:.4;box-shadow:none}
+.hearts{font-size:1.25rem;letter-spacing:2px}
+.vfexp{margin-top:12px;min-height:74px}
+.vfexp .fb{animation:rise .3s both}
+.kb{font-family:var(--mono);font-size:.68rem;color:var(--text3);text-align:center;margin-top:10px;letter-spacing:1px}
+
+.vfcard{cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pan-y;overflow:hidden;min-height:240px;will-change:transform}
+.vfcard:active{cursor:grabbing}
+.vfcard.popin{animation:popin .22s cubic-bezier(.2,1.3,.4,1)}
+@keyframes popin{from{transform:scale(.88);opacity:.2}to{transform:none;opacity:1}}
+.vfcard .tag{position:absolute;top:14px;font-family:var(--mono);font-weight:700;font-size:.8rem;letter-spacing:1px;padding:5px 10px;border-radius:9px;opacity:0;pointer-events:none;border:2px solid}
+.vfcard .tag.t{left:14px;color:var(--accent);border-color:var(--accent);transform:rotate(-8deg)}
+.vfcard .tag.f{right:14px;color:var(--red);border-color:var(--red);transform:rotate(8deg)}
+.vfexp{min-height:110px}
+.vfexp .fb{font-size:.88rem}
+.vfbtns{margin-top:12px}.vfbtn{padding:15px 10px}
+
+.vfstack{position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.vfstack .vfcard{margin:0}
+.vfnext{position:absolute!important;inset:0;transform:scale(.94) translateY(14px);opacity:.55;pointer-events:none;z-index:0;transition:transform .15s,opacity .15s;filter:saturate(.7)}
+#vc{position:relative;z-index:1;background:var(--surface)}
+.flash{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:480px){.big-btn{padding:14px 22px}.flip{height:300px}}
+</style>
+</head>
+<body>
+<div class="bgfx"><i></i><i></i><i></i></div>
+<div class="topbar">
+  <div class="brand"><div class="orb"></div><span id="brand"></span></div>
+  <div class="row" style="gap:8px;flex-wrap:nowrap"><button class="snd" id="snd" aria-label="Activar o silenciar sonido">🔊</button><div class="wallet"><span class="lbl" id="lvl">Nv 1</span><span class="amt" id="xp">0 XP</span></div></div>
+</div>
+<nav class="nav" id="nav">
+  <button data-v="home" class="on">Inicio</button><button data-v="sum">📖 Resumen</button><button data-v="vf">⚡ V/F</button><button data-v="tests">Tests</button><button data-v="cards">Tarjetas</button><button data-v="dev">Desarrollo</button><button data-v="stats">Progreso</button>
+</nav>
+<main id="app"></main>
+
+<script>
+const APP={title:"Estudio Potencias y Notación Científica",short:"Mates · Potencias",h1:"Potencias <span>y notación científica</span>",sub:"Matemáticas · 2 apartados: potencias (propiedades, exponente negativo y signos) y notación científica (pasar, operar y comparar). Tests, resumen, V/F y desarrollo.",key:"estudioMatPot"};
+const Q=(q,ok,bad,why)=>({q,ok,bad,why});
+const TOPICS=[{"name": "Potencias: concepto y cálculo", "qs": [{"q": "Calcula 2⁵", "ok": "32", "bad": ["10", "25", "64"], "why": "2⁵ = 2 · 2 · 2 · 2… = 32."}, {"q": "Calcula 3⁴", "ok": "81", "bad": ["12", "64", "243"], "why": "3⁴ = 3 · 3 · 3 · 3 = 81."}, {"q": "Calcula 5³", "ok": "125", "bad": ["15", "243", "625"], "why": "5³ = 5 · 5 · 5 = 125."}, {"q": "Calcula 2⁸", "ok": "256", "bad": ["16", "64", "512"], "why": "2⁸ = 2 · 2 · 2 · 2… = 256."}, {"q": "Calcula 4³", "ok": "64", "bad": ["12", "81", "256"], "why": "4³ = 4 · 4 · 4 = 64."}, {"q": "Calcula 6²", "ok": "36", "bad": ["12", "64", "216"], "why": "6² = 6 · 6 = 36."}, {"q": "Calcula 7²", "ok": "49", "bad": ["14", "128", "343"], "why": "7² = 7 · 7 = 49."}, {"q": "Calcula 10⁴", "ok": "10000", "bad": ["40", "1048576", "100000"], "why": "10⁴ = 10 · 10 · 10 · 10 = 10000."}, {"q": "Calcula 3³", "ok": "27", "bad": ["9", "81", "6"], "why": "3³ = 3 · 3 · 3 = 27."}, {"q": "Calcula 2¹⁰", "ok": "1024", "bad": ["20", "100", "2048"], "why": "2¹⁰ = 2 · 2 · 2 · 2… = 1024."}, {"q": "Calcula 9²", "ok": "81", "bad": ["18", "512", "729"], "why": "9² = 9 · 9 = 81."}, {"q": "Calcula 5⁴", "ok": "625", "bad": ["20", "1024", "3125"], "why": "5⁴ = 5 · 5 · 5 · 5 = 625."}, {"q": "Calcula 8²", "ok": "64", "bad": ["16", "256", "512"], "why": "8² = 8 · 8 = 64."}, {"q": "Calcula 11²", "ok": "121", "bad": ["22", "2048", "1331"], "why": "11² = 11 · 11 = 121."}, {"q": "Calcula 12²", "ok": "144", "bad": ["24", "4096", "1728"], "why": "12² = 12 · 12 = 144."}, {"q": "Calcula 2⁶", "ok": "64", "bad": ["12", "36", "128"], "why": "2⁶ = 2 · 2 · 2 · 2… = 64."}, {"q": "Calcula 3⁵", "ok": "243", "bad": ["15", "125", "729"], "why": "3⁵ = 3 · 3 · 3 · 3… = 243."}, {"q": "Calcula 10⁵", "ok": "100000", "bad": ["50", "9765625", "1000000"], "why": "10⁵ = 10 · 10 · 10 · 10… = 100000."}, {"q": "Calcula 4⁴", "ok": "256", "bad": ["16", "1024", "64"], "why": "4⁴ = 4 · 4 · 4 · 4 = 256."}, {"q": "Calcula 6³", "ok": "216", "bad": ["18", "729", "1296"], "why": "6³ = 6 · 6 · 6 = 216."}, {"q": "En la potencia 7⁴, la base es…", "ok": "7", "bad": ["4", "28", "2401"], "why": "Base: el número que se multiplica. Exponente: las veces."}, {"q": "En la potencia 7⁴, el exponente es…", "ok": "4", "bad": ["7", "28", "11"], "why": "Indica cuántas veces se multiplica la base."}, {"q": "a³ significa…", "ok": "a · a · a", "bad": ["a · 3", "a + a + a", "3 · 3 · 3"], "why": "Multiplicar la base por sí misma tantas veces como indique el exponente."}, {"q": "¿Cuál es el valor de 10⁶?", "ok": "1.000.000", "bad": ["100.000", "10.000.000", "60"], "why": "10 elevado a n = un 1 seguido de n ceros."}, {"q": "10ⁿ es un 1 seguido de…", "ok": "n ceros", "bad": ["n+1 ceros", "10 ceros", "n unos"], "why": "Ej.: 10³ = 1.000."}, {"q": "Un cuadrado de lado 6 tiene de área…", "ok": "6² = 36", "bad": ["12", "6³ = 216", "6 · 2 = 12"], "why": "El cuadrado de un número es su potencia de exponente 2."}, {"q": "Un cubo de arista 4 tiene de volumen…", "ok": "4³ = 64", "bad": ["12", "16", "4² = 16"], "why": "Volumen = arista³."}]}, {"name": "Propiedades de las potencias", "qs": [{"q": "3⁴ · 3² =", "ok": "3⁶", "bad": ["3⁸", "9⁶", "3²"], "why": "Mismo base: se suman los exponentes (aᵐ · aⁿ = aᵐ⁺ⁿ)."}, {"q": "5⁶ · 5³ =", "ok": "5⁹", "bad": ["5¹⁸", "25⁹", "5³"], "why": "Mismo base: se suman los exponentes (aᵐ · aⁿ = aᵐ⁺ⁿ)."}, {"q": "2⁵ · 2³ =", "ok": "2⁸", "bad": ["2¹⁵", "4⁸", "2²"], "why": "Mismo base: se suman los exponentes (aᵐ · aⁿ = aᵐ⁺ⁿ)."}, {"q": "7² · 7⁴ =", "ok": "7⁶", "bad": ["7⁸", "49⁶", "7²"], "why": "Mismo base: se suman los exponentes (aᵐ · aⁿ = aᵐ⁺ⁿ)."}, {"q": "10³ · 10⁵ =", "ok": "10⁸", "bad": ["10¹⁵", "100⁸", "10²"], "why": "Mismo base: se suman los exponentes (aᵐ · aⁿ = aᵐ⁺ⁿ)."}, {"q": "4² · 4⁶ =", "ok": "4⁸", "bad": ["4¹²", "16⁸", "4⁴"], "why": "Mismo base: se suman los exponentes (aᵐ · aⁿ = aᵐ⁺ⁿ)."}, {"q": "6³ · 6³ =", "ok": "6⁶", "bad": ["6⁹", "36⁶", "6⁰"], "why": "Mismo base: se suman los exponentes (aᵐ · aⁿ = aᵐ⁺ⁿ)."}, {"q": "9⁵ · 9² =", "ok": "9⁷", "bad": ["9¹⁰", "81⁷", "9³"], "why": "Mismo base: se suman los exponentes (aᵐ · aⁿ = aᵐ⁺ⁿ)."}, {"q": "5⁷ : 5³ =", "ok": "5⁴", "bad": ["5¹⁰", "5²¹", "1⁴"], "why": "Misma base: se restan los exponentes (aᵐ : aⁿ = aᵐ⁻ⁿ)."}, {"q": "2⁹ : 2⁴ =", "ok": "2⁵", "bad": ["2¹³", "2³⁶", "1⁵"], "why": "Misma base: se restan los exponentes (aᵐ : aⁿ = aᵐ⁻ⁿ)."}, {"q": "3⁸ : 3⁵ =", "ok": "3³", "bad": ["3¹³", "3⁴⁰", "1³"], "why": "Misma base: se restan los exponentes (aᵐ : aⁿ = aᵐ⁻ⁿ)."}, {"q": "10⁶ : 10² =", "ok": "10⁴", "bad": ["10⁸", "10¹²", "1⁴"], "why": "Misma base: se restan los exponentes (aᵐ : aⁿ = aᵐ⁻ⁿ)."}, {"q": "7⁵ : 7⁵ =", "ok": "1", "bad": ["7¹⁰", "7²⁵", "1⁰"], "why": "Misma base: se restan los exponentes (aᵐ : aⁿ = aᵐ⁻ⁿ)."}, {"q": "6⁸ : 6³ =", "ok": "6⁵", "bad": ["6¹¹", "6²⁴", "1⁵"], "why": "Misma base: se restan los exponentes (aᵐ : aⁿ = aᵐ⁻ⁿ)."}, {"q": "4¹⁰ : 4⁶ =", "ok": "4⁴", "bad": ["4¹⁶", "4⁶⁰", "1⁴"], "why": "Misma base: se restan los exponentes (aᵐ : aⁿ = aᵐ⁻ⁿ)."}, {"q": "(2³)⁴ =", "ok": "2¹²", "bad": ["2⁷", "2⁸¹", "6⁴"], "why": "Potencia de una potencia: se multiplican los exponentes ((aᵐ)ⁿ = aᵐ·ⁿ)."}, {"q": "(3²)³ =", "ok": "3⁶", "bad": ["3⁵", "3⁸", "6³"], "why": "Potencia de una potencia: se multiplican los exponentes ((aᵐ)ⁿ = aᵐ·ⁿ)."}, {"q": "(10³)² =", "ok": "10⁶", "bad": ["10⁵", "10⁹", "30²"], "why": "Potencia de una potencia: se multiplican los exponentes ((aᵐ)ⁿ = aᵐ·ⁿ)."}, {"q": "(4⁵)² =", "ok": "4¹⁰", "bad": ["4⁷", "4²⁵", "20²"], "why": "Potencia de una potencia: se multiplican los exponentes ((aᵐ)ⁿ = aᵐ·ⁿ)."}, {"q": "(2²)⁵ =", "ok": "2¹⁰", "bad": ["2⁷", "2³²", "4⁵"], "why": "Potencia de una potencia: se multiplican los exponentes ((aᵐ)ⁿ = aᵐ·ⁿ)."}, {"q": "(7³)² =", "ok": "7⁶", "bad": ["7⁵", "7⁹", "21²"], "why": "Potencia de una potencia: se multiplican los exponentes ((aᵐ)ⁿ = aᵐ·ⁿ)."}, {"q": "2³ · 5³ =", "ok": "10³", "bad": ["10⁶", "7³", "10⁴"], "why": "Mismo exponente: se multiplican las bases ((a·b)ⁿ = aⁿ·bⁿ)."}, {"q": "3² · 4² =", "ok": "12²", "bad": ["12⁴", "7²", "12³"], "why": "Mismo exponente: se multiplican las bases ((a·b)ⁿ = aⁿ·bⁿ)."}, {"q": "2⁴ · 3⁴ =", "ok": "6⁴", "bad": ["6⁸", "5⁴", "6⁵"], "why": "Mismo exponente: se multiplican las bases ((a·b)ⁿ = aⁿ·bⁿ)."}, {"q": "5³ · 2³ =", "ok": "10³", "bad": ["10⁶", "7³", "10⁴"], "why": "Mismo exponente: se multiplican las bases ((a·b)ⁿ = aⁿ·bⁿ)."}, {"q": "6² · 3² =", "ok": "18²", "bad": ["18⁴", "9²", "18³"], "why": "Mismo exponente: se multiplican las bases ((a·b)ⁿ = aⁿ·bⁿ)."}, {"q": "6⁴ : 3⁴ =", "ok": "2⁴", "bad": ["3⁴", "2¹", "18⁴"], "why": "Mismo exponente: se dividen las bases ((a:b)ⁿ = aⁿ:bⁿ)."}, {"q": "10³ : 2³ =", "ok": "5³", "bad": ["8³", "5¹", "20³"], "why": "Mismo exponente: se dividen las bases ((a:b)ⁿ = aⁿ:bⁿ)."}, {"q": "12² : 4² =", "ok": "3²", "bad": ["8²", "3¹", "48²"], "why": "Mismo exponente: se dividen las bases ((a:b)ⁿ = aⁿ:bⁿ)."}, {"q": "8⁵ : 2⁵ =", "ok": "4⁵", "bad": ["6⁵", "4¹", "16⁵"], "why": "Mismo exponente: se dividen las bases ((a:b)ⁿ = aⁿ:bⁿ)."}, {"q": "15³ : 5³ =", "ok": "3³", "bad": ["10³", "3¹", "75³"], "why": "Mismo exponente: se dividen las bases ((a:b)ⁿ = aⁿ:bⁿ)."}, {"q": "Al multiplicar potencias de la misma base…", "ok": "Se suman los exponentes", "bad": ["Se multiplican los exponentes", "Se restan los exponentes", "Se multiplican las bases"], "why": "aᵐ · aⁿ = aᵐ⁺ⁿ."}, {"q": "Al dividir potencias de la misma base…", "ok": "Se restan los exponentes", "bad": ["Se suman los exponentes", "Se dividen los exponentes", "Se dividen las bases"], "why": "aᵐ : aⁿ = aᵐ⁻ⁿ."}, {"q": "Al elevar una potencia a otra potencia…", "ok": "Se multiplican los exponentes", "bad": ["Se suman los exponentes", "Se restan los exponentes", "Se suman las bases"], "why": "(aᵐ)ⁿ = aᵐ·ⁿ."}]}, {"name": "Exponente cero, uno y negativo", "qs": [{"q": "2⁰ =", "ok": "1", "bad": ["0", "2", "−1"], "why": "Todo número distinto de 0 elevado a 0 vale 1."}, {"q": "2¹ =", "ok": "2", "bad": ["1", "0", "4"], "why": "Cualquier número elevado a 1 es él mismo."}, {"q": "3⁰ =", "ok": "1", "bad": ["0", "3", "−1"], "why": "Todo número distinto de 0 elevado a 0 vale 1."}, {"q": "3¹ =", "ok": "3", "bad": ["1", "0", "9"], "why": "Cualquier número elevado a 1 es él mismo."}, {"q": "5⁰ =", "ok": "1", "bad": ["0", "5", "−1"], "why": "Todo número distinto de 0 elevado a 0 vale 1."}, {"q": "5¹ =", "ok": "5", "bad": ["1", "0", "25"], "why": "Cualquier número elevado a 1 es él mismo."}, {"q": "7⁰ =", "ok": "1", "bad": ["0", "7", "−1"], "why": "Todo número distinto de 0 elevado a 0 vale 1."}, {"q": "7¹ =", "ok": "7", "bad": ["1", "0", "49"], "why": "Cualquier número elevado a 1 es él mismo."}, {"q": "10⁰ =", "ok": "1", "bad": ["0", "10", "−1"], "why": "Todo número distinto de 0 elevado a 0 vale 1."}, {"q": "10¹ =", "ok": "10", "bad": ["1", "0", "100"], "why": "Cualquier número elevado a 1 es él mismo."}, {"q": "100⁰ =", "ok": "1", "bad": ["0", "100", "−1"], "why": "Todo número distinto de 0 elevado a 0 vale 1."}, {"q": "100¹ =", "ok": "100", "bad": ["1", "0", "10000"], "why": "Cualquier número elevado a 1 es él mismo."}, {"q": "25⁰ =", "ok": "1", "bad": ["0", "25", "−1"], "why": "Todo número distinto de 0 elevado a 0 vale 1."}, {"q": "25¹ =", "ok": "25", "bad": ["1", "0", "625"], "why": "Cualquier número elevado a 1 es él mismo."}, {"q": "2⁻³ =", "ok": "1/8", "bad": ["−8", "−6", "1/6"], "why": "Exponente negativo: se invierte la base. 2⁻³ = 1/2³ = 1/8."}, {"q": "3⁻² =", "ok": "1/9", "bad": ["−9", "−6", "1/6"], "why": "Exponente negativo: se invierte la base. 3⁻² = 1/3² = 1/9."}, {"q": "5⁻² =", "ok": "1/25", "bad": ["−25", "−10", "1/10"], "why": "Exponente negativo: se invierte la base. 5⁻² = 1/5² = 1/25."}, {"q": "2⁻⁴ =", "ok": "1/16", "bad": ["−16", "−8", "1/8"], "why": "Exponente negativo: se invierte la base. 2⁻⁴ = 1/2⁴ = 1/16."}, {"q": "10⁻² =", "ok": "1/100", "bad": ["−100", "−20", "1/20"], "why": "Exponente negativo: se invierte la base. 10⁻² = 1/10² = 1/100."}, {"q": "4⁻² =", "ok": "1/16", "bad": ["−16", "−8", "1/8"], "why": "Exponente negativo: se invierte la base. 4⁻² = 1/4² = 1/16."}, {"q": "10⁻³ =", "ok": "1/1000", "bad": ["−1000", "−30", "1/30"], "why": "Exponente negativo: se invierte la base. 10⁻³ = 1/10³ = 1/1000."}, {"q": "2⁻⁵ =", "ok": "1/32", "bad": ["−32", "−10", "1/10"], "why": "Exponente negativo: se invierte la base. 2⁻⁵ = 1/2⁵ = 1/32."}, {"q": "5⁻³ =", "ok": "1/125", "bad": ["−125", "−15", "1/15"], "why": "Exponente negativo: se invierte la base. 5⁻³ = 1/5³ = 1/125."}, {"q": "10⁻¹ =", "ok": "0,1", "bad": ["10", "0,01", "1"], "why": "10⁻¹ = 1/10¹ = 0,1 (n−1 ceros tras la coma y un 1)."}, {"q": "10⁻² =", "ok": "0,01", "bad": ["100", "0,001", "0,1"], "why": "10⁻² = 1/10² = 0,01 (n−1 ceros tras la coma y un 1)."}, {"q": "10⁻³ =", "ok": "0,001", "bad": ["1000", "0,0001", "0,01"], "why": "10⁻³ = 1/10³ = 0,001 (n−1 ceros tras la coma y un 1)."}, {"q": "10⁻⁴ =", "ok": "0,0001", "bad": ["10000", "0,00001", "0,001"], "why": "10⁻⁴ = 1/10⁴ = 0,0001 (n−1 ceros tras la coma y un 1)."}, {"q": "10⁻⁵ =", "ok": "0,00001", "bad": ["100000", "0,000001", "0,0001"], "why": "10⁻⁵ = 1/10⁵ = 0,00001 (n−1 ceros tras la coma y un 1)."}, {"q": "10⁻⁶ =", "ok": "0,000001", "bad": ["1000000", "0,0000001", "0,00001"], "why": "10⁻⁶ = 1/10⁶ = 0,000001 (n−1 ceros tras la coma y un 1)."}, {"q": "a⁻ⁿ es igual a…", "ok": "1 / aⁿ", "bad": ["−aⁿ", "aⁿ", "−n · a"], "why": "El exponente negativo invierte la base."}, {"q": "¿Cuánto vale (1/2)⁻²?", "ok": "4", "bad": ["1/4", "−4", "−1/4"], "why": "Se invierte la fracción: (2/1)² = 4."}, {"q": "¿Un exponente negativo hace negativo el resultado?", "ok": "No: solo invierte la base", "bad": ["Sí, siempre", "Solo con base par", "Solo si la base es 1"], "why": "2⁻³ = 1/8 (positivo)."}]}, {"name": "Signo de las potencias", "qs": [{"q": "(-2)³ =", "ok": "-8", "bad": ["8", "6", "-6"], "why": "Base negativa: exponente par → positivo; exponente impar → negativo."}, {"q": "(-2)⁴ =", "ok": "16", "bad": ["-16", "8", "-8"], "why": "Base negativa: exponente par → positivo; exponente impar → negativo."}, {"q": "(-3)² =", "ok": "9", "bad": ["-9", "6", "-6"], "why": "Base negativa: exponente par → positivo; exponente impar → negativo."}, {"q": "(-3)³ =", "ok": "-27", "bad": ["27", "9", "-9"], "why": "Base negativa: exponente par → positivo; exponente impar → negativo."}, {"q": "(-5)² =", "ok": "25", "bad": ["-25", "10", "-10"], "why": "Base negativa: exponente par → positivo; exponente impar → negativo."}, {"q": "(-4)³ =", "ok": "-64", "bad": ["64", "12", "-12"], "why": "Base negativa: exponente par → positivo; exponente impar → negativo."}, {"q": "(-1)⁷ =", "ok": "-1", "bad": ["1", "7", "-7"], "why": "Base negativa: exponente par → positivo; exponente impar → negativo."}, {"q": "(-1)⁸ =", "ok": "1", "bad": ["-1", "8", "-8"], "why": "Base negativa: exponente par → positivo; exponente impar → negativo."}, {"q": "(-10)³ =", "ok": "-1000", "bad": ["1000", "30", "-30"], "why": "Base negativa: exponente par → positivo; exponente impar → negativo."}, {"q": "(-10)⁴ =", "ok": "10000", "bad": ["-10000", "40", "-40"], "why": "Base negativa: exponente par → positivo; exponente impar → negativo."}, {"q": "Una potencia de base negativa y exponente par es…", "ok": "Positiva", "bad": ["Negativa", "Cero", "Depende de la base"], "why": "(−2)⁴ = 16."}, {"q": "Una potencia de base negativa y exponente impar es…", "ok": "Negativa", "bad": ["Positiva", "Cero", "Siempre 1"], "why": "(−2)³ = −8."}, {"q": "(−1) elevado a un exponente par vale…", "ok": "1", "bad": ["−1", "0", "2"], "why": "Los signos se cancelan por parejas."}, {"q": "(−1) elevado a un exponente impar vale…", "ok": "−1", "bad": ["1", "0", "−2"], "why": "Queda un signo sin pareja."}, {"q": "¿Cuál es la diferencia entre (−3)² y −3²?", "ok": "(−3)² = 9 y −3² = −9", "bad": ["Los dos valen 9", "Los dos valen −9", "(−3)² = −9 y −3² = 9"], "why": "Los paréntesis incluyen el signo en la base."}]}, {"name": "Operaciones combinadas con potencias", "qs": [{"q": "2⁵ : 2³ · 2⁴ =", "ok": "2⁶", "bad": ["2¹²", "2⁻²", "2¹⁷"], "why": "Se aplica cada propiedad en orden: 5−3+4 = 6."}, {"q": "3⁷ : 3⁴ · 3² =", "ok": "3⁵", "bad": ["3¹³", "3¹", "3¹⁰"], "why": "Se aplica cada propiedad en orden: 7−4+2 = 5."}, {"q": "5⁶ : 5² · 5³ =", "ok": "5⁷", "bad": ["5¹¹", "5¹", "5¹⁶"], "why": "Se aplica cada propiedad en orden: 6−2+3 = 7."}, {"q": "10⁸ : 10⁵ · 10² =", "ok": "10⁵", "bad": ["10¹⁵", "10¹", "10¹¹"], "why": "Se aplica cada propiedad en orden: 8−5+2 = 5."}, {"q": "7⁹ : 7⁴ · 7³ =", "ok": "7⁸", "bad": ["7¹⁶", "7²", "7²³"], "why": "Se aplica cada propiedad en orden: 9−4+3 = 8."}, {"q": "(2³)⁴ : 2⁵ =", "ok": "2⁷", "bad": ["2¹⁷", "2²", "2⁶⁰"], "why": "Primero (aᵐ)ⁿ = a^12; después se restan los exponentes: 12−5 = 7."}, {"q": "(3²)⁵ : 3³ =", "ok": "3⁷", "bad": ["3¹³", "3⁴", "3³⁰"], "why": "Primero (aᵐ)ⁿ = a^10; después se restan los exponentes: 10−3 = 7."}, {"q": "(5³)² : 5⁴ =", "ok": "5²", "bad": ["5¹⁰", "5¹", "5²⁴"], "why": "Primero (aᵐ)ⁿ = a^6; después se restan los exponentes: 6−4 = 2."}, {"q": "(2⁶)² · 2⁶ =", "ok": "2¹⁸", "bad": ["2¹²", "2¹⁴", "2⁷²"], "why": "(aᵐ)ⁿ = a^12; después se suma el exponente m: 12+6."}, {"q": "(3⁴)³ · 3⁴ =", "ok": "3¹⁶", "bad": ["3¹²", "3¹¹", "3⁴⁸"], "why": "(aᵐ)ⁿ = a^12; después se suma el exponente m: 12+4."}, {"q": "(5⁵)² · 5⁵ =", "ok": "5¹⁵", "bad": ["5¹⁰", "5¹²", "5⁵⁰"], "why": "(aᵐ)ⁿ = a^10; después se suma el exponente m: 10+5."}, {"q": "Simplifica 2⁴ · 2⁻² =", "ok": "2²", "bad": ["2⁶", "2⁻⁸", "2⁸"], "why": "Se suman los exponentes: 4 + (−2) = 2."}, {"q": "Simplifica 5³ : 5⁵ =", "ok": "5⁻² = 1/25", "bad": ["5²", "25", "5⁸"], "why": "Se restan los exponentes: 3 − 5 = −2."}]}, {"name": "Notación científica: concepto", "qs": [{"q": "Un número está en notación científica cuando se escribe como…", "ok": "a · 10ⁿ con 1 ≤ a < 10 y n entero", "bad": ["a · 10ⁿ con cualquier a", "a · nⁿ", "10 · aⁿ"], "why": "La parte entera tiene una sola cifra distinta de 0."}, {"q": "En 4,5 · 10⁶, el número 4,5 se llama…", "ok": "Mantisa (o coeficiente)", "bad": ["Exponente", "Base", "Orden de magnitud"], "why": "La base es 10 y el exponente es 6."}, {"q": "En 4,5 · 10⁶, el exponente es…", "ok": "6", "bad": ["4,5", "10", "4"], "why": "Indica cuántos lugares se mueve la coma."}, {"q": "¿Cuál de estos números está en notación científica?", "ok": "3,7 · 10⁵", "bad": ["37 · 10⁴", "0,37 · 10⁶", "370 · 10³"], "why": "El coeficiente debe estar entre 1 y 10 (sin llegar a 10)."}, {"q": "¿Cuál NO está en notación científica?", "ok": "12 · 10³", "bad": ["1,2 · 10⁴", "9,9 · 10⁻²", "1 · 10⁷"], "why": "12 no es menor que 10."}, {"q": "¿Para qué se usa la notación científica?", "ok": "Para escribir números muy grandes o muy pequeños de forma abreviada", "bad": ["Para redondear", "Para sumar fracciones", "Para calcular raíces"], "why": "Ej.: distancias astronómicas o tamaños de átomos."}, {"q": "Un exponente positivo en la notación científica indica…", "ok": "Un número grande (≥ 10)", "bad": ["Un número pequeño (< 1)", "Un número negativo", "Un decimal"], "why": "Se mueve la coma a la derecha."}, {"q": "Un exponente negativo en la notación científica indica…", "ok": "Un número pequeño (< 1)", "bad": ["Un número grande", "Un número negativo", "Un entero"], "why": "Se mueve la coma a la izquierda."}, {"q": "El orden de magnitud de 4,5 · 10⁶ es…", "ok": "10⁶ (millones)", "bad": ["4,5", "10", "10⁷"], "why": "Es la potencia de 10 que acompaña al coeficiente."}, {"q": "Para pasar a notación científica un número grande, la coma se mueve…", "ok": "A la izquierda, y el exponente es positivo", "bad": ["A la derecha, y el exponente es positivo", "A la izquierda, y el exponente es negativo", "No se mueve"], "why": "El exponente = lugares que se mueve."}, {"q": "Para pasar a notación científica un número menor que 1, la coma se mueve…", "ok": "A la derecha, y el exponente es negativo", "bad": ["A la izquierda, y el exponente es positivo", "A la derecha, y el exponente es positivo", "No se mueve"], "why": "Ej.: 0,003 = 3 · 10⁻³."}]}, {"name": "Pasar a notación científica", "qs": [{"q": "Escribe en notación científica: 45.000", "ok": "4,5·10⁴", "bad": ["4,5·10⁵", "4,5·10³", "45·10³"], "why": "La coma se mueve 4 lugares a la izquierda, exponente 4."}, {"q": "Escribe en notación científica: 0,00032", "ok": "3,2·10⁻⁴", "bad": ["3,2·10⁻³", "3,2·10⁻⁵", "32·10⁻⁵"], "why": "La coma se mueve 4 lugares a la derecha, exponente -4."}, {"q": "Escribe en notación científica: 6.800.000", "ok": "6,8·10⁶", "bad": ["6,8·10⁷", "6,8·10⁵", "68·10⁵"], "why": "La coma se mueve 6 lugares a la izquierda, exponente 6."}, {"q": "Escribe en notación científica: 0,05", "ok": "5·10⁻²", "bad": ["5·10⁻¹", "5·10⁻³", "50·10⁻³"], "why": "La coma se mueve 2 lugares a la derecha, exponente -2."}, {"q": "Escribe en notación científica: 120", "ok": "1,2·10²", "bad": ["1,2·10³", "1,2·10¹", "12·10¹"], "why": "La coma se mueve 2 lugares a la izquierda, exponente 2."}, {"q": "Escribe en notación científica: 0,7", "ok": "7·10⁻¹", "bad": ["7·10⁰", "7·10⁻²", "70·10⁻²"], "why": "La coma se mueve 1 lugares a la derecha, exponente -1."}, {"q": "Escribe en notación científica: 93.000.000", "ok": "9,3·10⁷", "bad": ["9,3·10⁸", "9,3·10⁶", "93·10⁶"], "why": "La coma se mueve 7 lugares a la izquierda, exponente 7."}, {"q": "Escribe en notación científica: 0,000015", "ok": "1,5·10⁻⁵", "bad": ["1,5·10⁻⁴", "1,5·10⁻⁶", "15·10⁻⁶"], "why": "La coma se mueve 5 lugares a la derecha, exponente -5."}, {"q": "Escribe en notación científica: 5.300", "ok": "5,3·10³", "bad": ["5,3·10⁴", "5,3·10²", "53·10²"], "why": "La coma se mueve 3 lugares a la izquierda, exponente 3."}, {"q": "Escribe en notación científica: 0,00408", "ok": "4,08·10⁻³", "bad": ["4,08·10⁻²", "4,08·10⁻⁴", "40,8·10⁻⁴"], "why": "La coma se mueve 3 lugares a la derecha, exponente -3."}, {"q": "Escribe en notación científica: 7.000.000.000", "ok": "7·10⁹", "bad": ["7·10¹⁰", "7·10⁸", "70·10⁸"], "why": "La coma se mueve 9 lugares a la izquierda, exponente 9."}, {"q": "Escribe en notación científica: 0,0092", "ok": "9,2·10⁻³", "bad": ["9,2·10⁻²", "9,2·10⁻⁴", "92·10⁻⁴"], "why": "La coma se mueve 3 lugares a la derecha, exponente -3."}, {"q": "Escribe en notación científica: 350", "ok": "3,5·10²", "bad": ["3,5·10³", "3,5·10¹", "35·10¹"], "why": "La coma se mueve 2 lugares a la izquierda, exponente 2."}, {"q": "Escribe en notación científica: 86.400", "ok": "8,64·10⁴", "bad": ["8,64·10⁵", "8,64·10³", "86,4·10³"], "why": "La coma se mueve 4 lugares a la izquierda, exponente 4."}, {"q": "Escribe en notación científica: 0,000000027", "ok": "2,7·10⁻⁸", "bad": ["2,7·10⁻⁷", "2,7·10⁻⁹", "27·10⁻⁹"], "why": "La coma se mueve 8 lugares a la derecha, exponente -8."}]}, {"name": "Pasar a número decimal", "qs": [{"q": "Escribe con todas sus cifras: 3,2 · 10⁵", "ok": "320.000", "bad": ["3.200.000", "32.000", "0,000032"], "why": "Exponente 5: se mueve la coma 5 lugares a la derecha."}, {"q": "Escribe con todas sus cifras: 7 · 10⁻³", "ok": "0,007", "bad": ["0,07", "0,0007", "7.000"], "why": "Exponente -3: se mueve la coma 3 lugares a la izquierda."}, {"q": "Escribe con todas sus cifras: 1,5 · 10⁴", "ok": "15.000", "bad": ["150.000", "1.500", "0,00015"], "why": "Exponente 4: se mueve la coma 4 lugares a la derecha."}, {"q": "Escribe con todas sus cifras: 9,1 · 10⁻⁵", "ok": "0,000091", "bad": ["0,00091", "0,0000091", "910.000"], "why": "Exponente -5: se mueve la coma 5 lugares a la izquierda."}, {"q": "Escribe con todas sus cifras: 4,07 · 10⁶", "ok": "4.070.000", "bad": ["40.700.000", "407.000", "0,00000407"], "why": "Exponente 6: se mueve la coma 6 lugares a la derecha."}, {"q": "Escribe con todas sus cifras: 2 · 10⁸", "ok": "200.000.000", "bad": ["2.000.000.000", "20.000.000", "0,00000002"], "why": "Exponente 8: se mueve la coma 8 lugares a la derecha."}, {"q": "Escribe con todas sus cifras: 6,5 · 10⁻²", "ok": "0,065", "bad": ["0,65", "0,0065", "650"], "why": "Exponente -2: se mueve la coma 2 lugares a la izquierda."}, {"q": "Escribe con todas sus cifras: 8,3 · 10³", "ok": "8.300", "bad": ["83.000", "830", "0,0083"], "why": "Exponente 3: se mueve la coma 3 lugares a la derecha."}, {"q": "Escribe con todas sus cifras: 1 · 10⁻⁶", "ok": "0,000001", "bad": ["0,00001", "0,0000001", "1.000.000"], "why": "Exponente -6: se mueve la coma 6 lugares a la izquierda."}, {"q": "Escribe con todas sus cifras: 5,25 · 10²", "ok": "525", "bad": ["5.250", "52", "0,0525"], "why": "Exponente 2: se mueve la coma 2 lugares a la derecha."}, {"q": "Escribe con todas sus cifras: 2,4 · 10⁷", "ok": "24.000.000", "bad": ["240.000.000", "2.400.000", "0,00000024"], "why": "Exponente 7: se mueve la coma 7 lugares a la derecha."}, {"q": "Escribe con todas sus cifras: 3 · 10⁻⁴", "ok": "0,0003", "bad": ["0,003", "0,00003", "30.000"], "why": "Exponente -4: se mueve la coma 4 lugares a la izquierda."}]}, {"name": "Operaciones con notación científica", "qs": [{"q": "(4 · 10³) · (3 · 10⁴) = (en notación científica)", "ok": "1,2·10⁸", "bad": ["12·10¹²", "12·10⁷", "7·10⁷"], "why": "Se multiplican los coeficientes y se suman los exponentes: 12 · 10⁷ → 1,2·10⁸."}, {"q": "(2 · 10⁵) · (6 · 10²) = (en notación científica)", "ok": "1,2·10⁸", "bad": ["12·10¹⁰", "12·10⁷", "8·10⁷"], "why": "Se multiplican los coeficientes y se suman los exponentes: 12 · 10⁷ → 1,2·10⁸."}, {"q": "(3 · 10³) · (5 · 10⁷) = (en notación científica)", "ok": "1,5·10¹¹", "bad": ["15·10²¹", "15·10¹⁰", "8·10¹⁰"], "why": "Se multiplican los coeficientes y se suman los exponentes: 15 · 10¹⁰ → 1,5·10¹¹."}, {"q": "(6 · 10⁴) · (2 · 10⁵) = (en notación científica)", "ok": "1,2·10¹⁰", "bad": ["12·10²⁰", "12·10⁹", "8·10⁹"], "why": "Se multiplican los coeficientes y se suman los exponentes: 12 · 10⁹ → 1,2·10¹⁰."}, {"q": "(5 · 10⁴) · (4 · 10⁻²) = (en notación científica)", "ok": "2·10³", "bad": ["20·10⁻⁸", "20·10²", "9·10²"], "why": "Se multiplican los coeficientes y se suman los exponentes: 20 · 10² → 2·10³."}, {"q": "(6 · 10⁸) : (2 · 10³) = (en notación científica)", "ok": "3·10⁵", "bad": ["3·10¹¹", "12·10⁵", "3·10²⁴"], "why": "Se dividen los coeficientes y se restan los exponentes: 3 · 10⁵ → 3·10⁵."}, {"q": "(9 · 10⁷) : (3 · 10²) = (en notación científica)", "ok": "3·10⁵", "bad": ["3·10⁹", "27·10⁵", "3·10¹⁴"], "why": "Se dividen los coeficientes y se restan los exponentes: 3 · 10⁵ → 3·10⁵."}, {"q": "(8 · 10⁹) : (4 · 10⁴) = (en notación científica)", "ok": "2·10⁵", "bad": ["2·10¹³", "32·10⁵", "2·10³⁶"], "why": "Se dividen los coeficientes y se restan los exponentes: 2 · 10⁵ → 2·10⁵."}, {"q": "(5 · 10⁶) : (2 · 10⁸) = (en notación científica)", "ok": "2,5·10⁻²", "bad": ["2,5·10¹⁴", "10·10⁻²", "2,5·10⁴⁸"], "why": "Se dividen los coeficientes y se restan los exponentes: 2,5 · 10⁻² → 2,5·10⁻²."}, {"q": "(7 · 10⁵) : (2 · 10¹) = (en notación científica)", "ok": "3,5·10⁴", "bad": ["3,5·10⁶", "14·10⁴", "3,5·10⁵"], "why": "Se dividen los coeficientes y se restan los exponentes: 3,5 · 10⁴ → 3,5·10⁴."}, {"q": "3,2 · 10⁴ + 1,5 · 10⁴ = (en notación científica)", "ok": "4,7·10⁴", "bad": ["4,7·10⁸", "4,8·10⁴", "4,7·10⁵"], "why": "Mismo exponente: se suman los coeficientes y se mantiene la potencia de 10 (y se ajusta si hace falta)."}, {"q": "2,4 · 10⁶ + 5,1 · 10⁶ = (en notación científica)", "ok": "7,5·10⁶", "bad": ["7,5·10¹²", "12,24·10⁶", "7,5·10⁷"], "why": "Mismo exponente: se suman los coeficientes y se mantiene la potencia de 10 (y se ajusta si hace falta)."}, {"q": "6,3 · 10⁻³ + 1,2 · 10⁻³ = (en notación científica)", "ok": "7,5·10⁻³", "bad": ["7,5·10⁻⁶", "7,56·10⁻³", "7,5·10⁻²"], "why": "Mismo exponente: se suman los coeficientes y se mantiene la potencia de 10 (y se ajusta si hace falta)."}, {"q": "4,5 · 10⁵ + 2,5 · 10⁵ = (en notación científica)", "ok": "7·10⁵", "bad": ["7·10¹⁰", "11,25·10⁵", "7·10⁶"], "why": "Mismo exponente: se suman los coeficientes y se mantiene la potencia de 10 (y se ajusta si hace falta)."}, {"q": "2 · 10⁵ + 3 · 10⁴ = (en notación científica)", "ok": "2,3·10⁵", "bad": ["5·10⁹", "5·10⁵", "6·10⁹"], "why": "Se reduce a igual exponente (10ᵈ = 0,1 · 10ᵇ si b = d+1…) y luego se suma."}, {"q": "5 · 10⁶ + 4 · 10⁵ = (en notación científica)", "ok": "5,4·10⁶", "bad": ["9·10¹¹", "9·10⁶", "20·10¹¹"], "why": "Se reduce a igual exponente (10ᵈ = 0,1 · 10ᵇ si b = d+1…) y luego se suma."}, {"q": "8 · 10³ + 1 · 10² = (en notación científica)", "ok": "8,1·10³", "bad": ["9·10⁵", "9·10³", "8·10⁵"], "why": "Se reduce a igual exponente (10ᵈ = 0,1 · 10ᵇ si b = d+1…) y luego se suma."}, {"q": "6 · 10⁷ + 5 · 10⁶ = (en notación científica)", "ok": "6,5·10⁷", "bad": ["11·10¹³", "11·10⁷", "30·10¹³"], "why": "Se reduce a igual exponente (10ᵈ = 0,1 · 10ᵇ si b = d+1…) y luego se suma."}, {"q": "Al multiplicar dos números en notación científica…", "ok": "Se multiplican los coeficientes y se suman los exponentes", "bad": ["Se suman los coeficientes y los exponentes", "Se multiplican los exponentes", "Se restan los coeficientes"], "why": "(a·10ᵐ)(b·10ⁿ) = ab · 10ᵐ⁺ⁿ."}, {"q": "Al dividir dos números en notación científica…", "ok": "Se dividen los coeficientes y se restan los exponentes", "bad": ["Se restan los coeficientes y se dividen los exponentes", "Se dividen los exponentes", "Se multiplican los coeficientes"], "why": "(a·10ᵐ):(b·10ⁿ) = (a:b) · 10ᵐ⁻ⁿ."}, {"q": "Para sumar números en notación científica con distinto exponente…", "ok": "Primero hay que igualar los exponentes", "bad": ["Se suman los exponentes", "Se multiplican los coeficientes", "No se pueden sumar"], "why": "Se expresan con la misma potencia de 10."}, {"q": "Si el coeficiente de un resultado es ≥ 10 (ej. 12 · 10⁷)…", "ok": "Se ajusta a 1,2 · 10⁸", "bad": ["Se deja así", "Se convierte en 12 · 10⁶", "Se pasa a 0,12 · 10⁷"], "why": "Un 10 de la mantisa pasa al exponente."}]}, {"name": "Comparar y aplicaciones", "qs": [{"q": "¿Cuál es mayor: 3·10⁵ o 8·10⁴?", "ok": "3·10⁵", "bad": ["8·10⁴", "Son iguales", "No se pueden comparar"], "why": "Se compara primero el exponente (a mayor exponente, mayor número) y, si es igual, el coeficiente."}, {"q": "¿Cuál es mayor: 2·10⁻³ o 9·10⁻⁴?", "ok": "2·10⁻³", "bad": ["9·10⁻⁴", "Son iguales", "No se pueden comparar"], "why": "Se compara primero el exponente (a mayor exponente, mayor número) y, si es igual, el coeficiente."}, {"q": "¿Cuál es mayor: 7·10⁸ o 1·10⁹?", "ok": "1·10⁹", "bad": ["7·10⁸", "Son iguales", "No se pueden comparar"], "why": "Se compara primero el exponente (a mayor exponente, mayor número) y, si es igual, el coeficiente."}, {"q": "¿Cuál es mayor: 6·10⁻⁵ o 2·10⁻⁶?", "ok": "6·10⁻⁵", "bad": ["2·10⁻⁶", "Son iguales", "No se pueden comparar"], "why": "Se compara primero el exponente (a mayor exponente, mayor número) y, si es igual, el coeficiente."}, {"q": "¿Cuál es mayor: 4·10⁶ o 5·10⁵?", "ok": "4·10⁶", "bad": ["5·10⁵", "Son iguales", "No se pueden comparar"], "why": "Se compara primero el exponente (a mayor exponente, mayor número) y, si es igual, el coeficiente."}, {"q": "¿Cuál es mayor: 9·10² o 1·10³?", "ok": "1·10³", "bad": ["9·10²", "Son iguales", "No se pueden comparar"], "why": "Se compara primero el exponente (a mayor exponente, mayor número) y, si es igual, el coeficiente."}, {"q": "¿Cuál es mayor?: 10⁻² o 10⁻⁵", "ok": "10⁻²", "bad": ["10⁻⁵", "Son iguales", "10⁻²⁵"], "why": "0,01 > 0,00001."}, {"q": "¿Cuántas veces es mayor 10⁷ que 10⁴?", "ok": "1.000 veces", "bad": ["3 veces", "100 veces", "10.000 veces"], "why": "10⁷ : 10⁴ = 10³."}, {"q": "La velocidad de la luz (300.000 km/s) en notación científica es…", "ok": "3 · 10⁵ km/s", "bad": ["3 · 10⁴ km/s", "30 · 10⁴ km/s", "3 · 10⁶ km/s"], "why": "300.000: la coma se mueve 5 lugares."}, {"q": "El diámetro de un átomo (0,0000000001 m) en notación científica es…", "ok": "1 · 10⁻¹⁰ m", "bad": ["1 · 10¹⁰ m", "1 · 10⁻⁹ m", "10 · 10⁻¹¹ m"], "why": "La coma se mueve 10 lugares a la derecha."}, {"q": "La población mundial (8.000.000.000) en notación científica es…", "ok": "8 · 10⁹", "bad": ["8 · 10⁸", "8 · 10¹⁰", "80 · 10⁸"], "why": "9 lugares a la izquierda."}, {"q": "Para comparar 3,2 · 10⁶ y 9,8 · 10⁵ se mira primero…", "ok": "El exponente", "bad": ["El coeficiente", "El signo", "La suma"], "why": "10⁶ > 10⁵, así que 3,2 · 10⁶ es mayor."}]}];
+const MODELS=[{"name": "Modelo 1", "qs": [{"q": "(-1)⁸ =", "ok": "1", "bad": ["-1", "8", "-8"], "why": "Base negativa: exponente par → positivo; exponente impar → negativo."}, {"q": "(-10)³ =", "ok": "-1000", "bad": ["1000", "30", "-30"], "why": "Base negativa: exponente par → positivo; exponente impar → negativo."}, {"q": "(-3)³ =", "ok": "-27", "bad": ["27", "9", "-9"], "why": "Base negativa: exponente par → positivo; exponente impar → negativo."}, {"q": "7⁰ =", "ok": "1", "bad": ["0", "7", "−1"], "why": "Todo número distinto de 0 elevado a 0 vale 1."}, {"q": "2¹ =", "ok": "2", "bad": ["1", "0", "4"], "why": "Cualquier número elevado a 1 es él mismo."}, {"q": "8⁵ : 2⁵ =", "ok": "4⁵", "bad": ["6⁵", "4¹", "16⁵"], "why": "Mismo exponente: se dividen las bases ((a:b)ⁿ = aⁿ:bⁿ)."}, {"q": "(4⁵)² =", "ok": "4¹⁰", "bad": ["4⁷", "4²⁵", "20²"], "why": "Potencia de una potencia: se multiplican los exponentes ((aᵐ)ⁿ = aᵐ·ⁿ)."}, {"q": "100⁰ =", "ok": "1", "bad": ["0", "100", "−1"], "why": "Todo número distinto de 0 elevado a 0 vale 1."}, {"q": "10⁻⁵ =", "ok": "0,00001", "bad": ["100000", "0,000001", "0,0001"], "why": "10⁻⁵ = 1/10⁵ = 0,00001 (n−1 ceros tras la coma y un 1)."}, {"q": "10⁻² =", "ok": "0,01", "bad": ["100", "0,001", "0,1"], "why": "10⁻² = 1/10² = 0,01 (n−1 ceros tras la coma y un 1)."}, {"q": "Un cuadrado de lado 6 tiene de área…", "ok": "6² = 36", "bad": ["12", "6³ = 216", "6 · 2 = 12"], "why": "El cuadrado de un número es su potencia de exponente 2."}, {"q": "Calcula 8²", "ok": "64", "bad": ["16", "256", "512"], "why": "8² = 8 · 8 = 64."}]}, {"name": "Modelo 2", "qs": [{"q": "5⁶ : 5² · 5³ =", "ok": "5⁷", "bad": ["5¹¹", "5¹", "5¹⁶"], "why": "Se aplica cada propiedad en orden: 6−2+3 = 7."}, {"q": "Escribe en notación científica: 350", "ok": "3,5·10²", "bad": ["3,5·10³", "3,5·10¹", "35·10¹"], "why": "La coma se mueve 2 lugares a la izquierda, exponente 2."}, {"q": "(8 · 10⁹) : (4 · 10⁴) = (en notación científica)", "ok": "2·10⁵", "bad": ["2·10¹³", "32·10⁵", "2·10³⁶"], "why": "Se dividen los coeficientes y se restan los exponentes: 2 · 10⁵ → 2·10⁵."}, {"q": "2⁵ · 2³ =", "ok": "2⁸", "bad": ["2¹⁵", "4⁸", "2²"], "why": "Mismo base: se suman los exponentes (aᵐ · aⁿ = aᵐ⁺ⁿ)."}, {"q": "Escribe en notación científica: 5.300", "ok": "5,3·10³", "bad": ["5,3·10⁴", "5,3·10²", "53·10²"], "why": "La coma se mueve 3 lugares a la izquierda, exponente 3."}, {"q": "10⁻² =", "ok": "1/100", "bad": ["−100", "−20", "1/20"], "why": "Exponente negativo: se invierte la base. 10⁻² = 1/10² = 1/100."}, {"q": "(6 · 10⁴) · (2 · 10⁵) = (en notación científica)", "ok": "1,2·10¹⁰", "bad": ["12·10²⁰", "12·10⁹", "8·10⁹"], "why": "Se multiplican los coeficientes y se suman los exponentes: 12 · 10⁹ → 1,2·10¹⁰."}, {"q": "¿Cuál es mayor: 7·10⁸ o 1·10⁹?", "ok": "1·10⁹", "bad": ["7·10⁸", "Son iguales", "No se pueden comparar"], "why": "Se compara primero el exponente (a mayor exponente, mayor número) y, si es igual, el coeficiente."}, {"q": "Calcula 3³", "ok": "27", "bad": ["9", "81", "6"], "why": "3³ = 3 · 3 · 3 = 27."}, {"q": "6² · 3² =", "ok": "18²", "bad": ["18⁴", "9²", "18³"], "why": "Mismo exponente: se multiplican las bases ((a·b)ⁿ = aⁿ·bⁿ)."}, {"q": "25¹ =", "ok": "25", "bad": ["1", "0", "625"], "why": "Cualquier número elevado a 1 es él mismo."}, {"q": "2⁻⁵ =", "ok": "1/32", "bad": ["−32", "−10", "1/10"], "why": "Exponente negativo: se invierte la base. 2⁻⁵ = 1/2⁵ = 1/32."}]}, {"name": "Modelo 3", "qs": [{"q": "2⁻⁴ =", "ok": "1/16", "bad": ["−16", "−8", "1/8"], "why": "Exponente negativo: se invierte la base. 2⁻⁴ = 1/2⁴ = 1/16."}, {"q": "(2⁶)² · 2⁶ =", "ok": "2¹⁸", "bad": ["2¹²", "2¹⁴", "2⁷²"], "why": "(aᵐ)ⁿ = a^12; después se suma el exponente m: 12+6."}, {"q": "10⁶ : 10² =", "ok": "10⁴", "bad": ["10⁸", "10¹²", "1⁴"], "why": "Misma base: se restan los exponentes (aᵐ : aⁿ = aᵐ⁻ⁿ)."}, {"q": "10⁸ : 10⁵ · 10² =", "ok": "10⁵", "bad": ["10¹⁵", "10¹", "10¹¹"], "why": "Se aplica cada propiedad en orden: 8−5+2 = 5."}, {"q": "6,3 · 10⁻³ + 1,2 · 10⁻³ = (en notación científica)", "ok": "7,5·10⁻³", "bad": ["7,5·10⁻⁶", "7,56·10⁻³", "7,5·10⁻²"], "why": "Mismo exponente: se suman los coeficientes y se mantiene la potencia de 10 (y se ajusta si hace falta)."}, {"q": "3⁴ · 3² =", "ok": "3⁶", "bad": ["3⁸", "9⁶", "3²"], "why": "Mismo base: se suman los exponentes (aᵐ · aⁿ = aᵐ⁺ⁿ)."}, {"q": "10⁻⁴ =", "ok": "0,0001", "bad": ["10000", "0,00001", "0,001"], "why": "10⁻⁴ = 1/10⁴ = 0,0001 (n−1 ceros tras la coma y un 1)."}, {"q": "10⁰ =", "ok": "1", "bad": ["0", "10", "−1"], "why": "Todo número distinto de 0 elevado a 0 vale 1."}, {"q": "Escribe con todas sus cifras: 8,3 · 10³", "ok": "8.300", "bad": ["83.000", "830", "0,0083"], "why": "Exponente 3: se mueve la coma 3 lugares a la derecha."}, {"q": "Calcula 4⁴", "ok": "256", "bad": ["16", "1024", "64"], "why": "4⁴ = 4 · 4 · 4 · 4 = 256."}, {"q": "3⁻² =", "ok": "1/9", "bad": ["−9", "−6", "1/6"], "why": "Exponente negativo: se invierte la base. 3⁻² = 1/3² = 1/9."}, {"q": "Calcula 9²", "ok": "81", "bad": ["18", "512", "729"], "why": "9² = 9 · 9 = 81."}]}, {"name": "Modelo 4", "qs": [{"q": "(−1) elevado a un exponente impar vale…", "ok": "−1", "bad": ["1", "0", "−2"], "why": "Queda un signo sin pareja."}, {"q": "Calcula 3⁵", "ok": "243", "bad": ["15", "125", "729"], "why": "3⁵ = 3 · 3 · 3 · 3… = 243."}, {"q": "(-2)³ =", "ok": "-8", "bad": ["8", "6", "-6"], "why": "Base negativa: exponente par → positivo; exponente impar → negativo."}, {"q": "10³ · 10⁵ =", "ok": "10⁸", "bad": ["10¹⁵", "100⁸", "10²"], "why": "Mismo base: se suman los exponentes (aᵐ · aⁿ = aᵐ⁺ⁿ)."}, {"q": "100¹ =", "ok": "100", "bad": ["1", "0", "10000"], "why": "Cualquier número elevado a 1 es él mismo."}, {"q": "(5 · 10⁴) · (4 · 10⁻²) = (en notación científica)", "ok": "2·10³", "bad": ["20·10⁻⁸", "20·10²", "9·10²"], "why": "Se multiplican los coeficientes y se suman los exponentes: 20 · 10² → 2·10³."}, {"q": "6³ · 6³ =", "ok": "6⁶", "bad": ["6⁹", "36⁶", "6⁰"], "why": "Mismo base: se suman los exponentes (aᵐ · aⁿ = aᵐ⁺ⁿ)."}, {"q": "¿Cuál de estos números está en notación científica?", "ok": "3,7 · 10⁵", "bad": ["37 · 10⁴", "0,37 · 10⁶", "370 · 10³"], "why": "El coeficiente debe estar entre 1 y 10 (sin llegar a 10)."}, {"q": "Si el coeficiente de un resultado es ≥ 10 (ej. 12 · 10⁷)…", "ok": "Se ajusta a 1,2 · 10⁸", "bad": ["Se deja así", "Se convierte en 12 · 10⁶", "Se pasa a 0,12 · 10⁷"], "why": "Un 10 de la mantisa pasa al exponente."}, {"q": "6⁸ : 6³ =", "ok": "6⁵", "bad": ["6¹¹", "6²⁴", "1⁵"], "why": "Misma base: se restan los exponentes (aᵐ : aⁿ = aᵐ⁻ⁿ)."}, {"q": "Calcula 10⁵", "ok": "100000", "bad": ["50", "9765625", "1000000"], "why": "10⁵ = 10 · 10 · 10 · 10… = 100000."}, {"q": "Para comparar 3,2 · 10⁶ y 9,8 · 10⁵ se mira primero…", "ok": "El exponente", "bad": ["El coeficiente", "El signo", "La suma"], "why": "10⁶ > 10⁵, así que 3,2 · 10⁶ es mayor."}]}, {"name": "Modelo 5", "qs": [{"q": "En la potencia 7⁴, la base es…", "ok": "7", "bad": ["4", "28", "2401"], "why": "Base: el número que se multiplica. Exponente: las veces."}, {"q": "Calcula 3⁴", "ok": "81", "bad": ["12", "64", "243"], "why": "3⁴ = 3 · 3 · 3 · 3 = 81."}, {"q": "Un exponente negativo en la notación científica indica…", "ok": "Un número pequeño (< 1)", "bad": ["Un número grande", "Un número negativo", "Un entero"], "why": "Se mueve la coma a la izquierda."}, {"q": "2⁻³ =", "ok": "1/8", "bad": ["−8", "−6", "1/6"], "why": "Exponente negativo: se invierte la base. 2⁻³ = 1/2³ = 1/8."}, {"q": "(3²)⁵ : 3³ =", "ok": "3⁷", "bad": ["3¹³", "3⁴", "3³⁰"], "why": "Primero (aᵐ)ⁿ = a^10; después se restan los exponentes: 10−3 = 7."}, {"q": "La población mundial (8.000.000.000) en notación científica es…", "ok": "8 · 10⁹", "bad": ["8 · 10⁸", "8 · 10¹⁰", "80 · 10⁸"], "why": "9 lugares a la izquierda."}, {"q": "Escribe en notación científica: 0,00032", "ok": "3,2·10⁻⁴", "bad": ["3,2·10⁻³", "3,2·10⁻⁵", "32·10⁻⁵"], "why": "La coma se mueve 4 lugares a la derecha, exponente -4."}, {"q": "¿Cuál NO está en notación científica?", "ok": "12 · 10³", "bad": ["1,2 · 10⁴", "9,9 · 10⁻²", "1 · 10⁷"], "why": "12 no es menor que 10."}, {"q": "Para sumar números en notación científica con distinto exponente…", "ok": "Primero hay que igualar los exponentes", "bad": ["Se suman los exponentes", "Se multiplican los coeficientes", "No se pueden sumar"], "why": "Se expresan con la misma potencia de 10."}, {"q": "¿Cuál es mayor: 6·10⁻⁵ o 2·10⁻⁶?", "ok": "6·10⁻⁵", "bad": ["2·10⁻⁶", "Son iguales", "No se pueden comparar"], "why": "Se compara primero el exponente (a mayor exponente, mayor número) y, si es igual, el coeficiente."}, {"q": "¿Cuál es mayor: 2·10⁻³ o 9·10⁻⁴?", "ok": "2·10⁻³", "bad": ["9·10⁻⁴", "Son iguales", "No se pueden comparar"], "why": "Se compara primero el exponente (a mayor exponente, mayor número) y, si es igual, el coeficiente."}, {"q": "5⁻³ =", "ok": "1/125", "bad": ["−125", "−15", "1/15"], "why": "Exponente negativo: se invierte la base. 5⁻³ = 1/5³ = 1/125."}]}];
+const CARDS=[["Potencia", "aⁿ = a · a · … · a (n veces). a es la base y n el exponente.", "1. Potencias"], ["Producto de potencias", "Misma base: se suman los exponentes. aᵐ · aⁿ = aᵐ⁺ⁿ. Mismo exponente: se multiplican las bases. aⁿ · bⁿ = (a·b)ⁿ.", "1. Potencias"], ["Cociente de potencias", "Misma base: se restan los exponentes. aᵐ : aⁿ = aᵐ⁻ⁿ. Mismo exponente: se dividen las bases. aⁿ : bⁿ = (a:b)ⁿ.", "1. Potencias"], ["Potencia de una potencia", "Se multiplican los exponentes. (aᵐ)ⁿ = aᵐ·ⁿ.", "1. Potencias"], ["Exponentes 0 y 1", "a⁰ = 1 (si a ≠ 0). a¹ = a.", "1. Potencias"], ["Exponente negativo", "a⁻ⁿ = 1/aⁿ. Ej.: 2⁻³ = 1/8; 10⁻² = 0,01.", "1. Potencias"], ["Signo de una potencia", "Base negativa: exponente par → positivo; impar → negativo. (−2)⁴ = 16; (−2)³ = −8. Sin paréntesis: −2⁴ = −16.", "1. Potencias"], ["Potencias de 10", "10ⁿ = un 1 seguido de n ceros: 10³ = 1.000. 10⁻ⁿ = 0,00…1 con n cifras decimales: 10⁻³ = 0,001.", "1. Potencias"], ["Cuadrado y cubo", "Cuadrado: a². Área del cuadrado = lado². Cubo: a³. Volumen del cubo = arista³.", "1. Potencias"], ["Notación científica", "a · 10ⁿ con 1 ≤ a < 10 y n entero. a: coeficiente (mantisa); n: exponente (orden de magnitud).", "2. Notación científica"], ["Número grande → notación científica", "La coma se mueve a la izquierda; el exponente es positivo e igual al nº de lugares. 45.000 = 4,5 · 10⁴.", "2. Notación científica"], ["Número pequeño → notación científica", "La coma se mueve a la derecha; el exponente es negativo. 0,00032 = 3,2 · 10⁻⁴.", "2. Notación científica"], ["Notación científica → decimal", "Exponente positivo: coma a la derecha. Exponente negativo: coma a la izquierda. 7 · 10⁻³ = 0,007.", "2. Notación científica"], ["Multiplicar y dividir en notación científica", "Producto: se multiplican los coeficientes y se suman los exponentes. Cociente: se dividen los coeficientes y se restan los exponentes. Si el coeficiente sale ≥ 10, se ajusta.", "2. Notación científica"], ["Sumar y restar en notación científica", "Hay que igualar exponentes. 3,2 · 10⁴ + 1,5 · 10⁴ = 4,7 · 10⁴. Con distinto exponente: 2 · 10⁵ + 3 · 10⁴ = 2,3 · 10⁵.", "2. Notación científica"], ["Comparar números en notación científica", "Mayor exponente → mayor número. Si el exponente es igual, mayor coeficiente.", "2. Notación científica"], ["Ejemplos reales", "Velocidad de la luz: 3 · 10⁵ km/s · Distancia Tierra–Sol: 1,5 · 10⁸ km · Población mundial: 8 · 10⁹ · Tamaño de un átomo: 1 · 10⁻¹⁰ m.", "2. Notación científica"]];
+const DEV=[{"q": "Explica qué es una potencia y enuncia las propiedades del producto y del cociente de potencias.", "ans": "Una potencia aⁿ es la multiplicación de la base a por sí misma n veces (n es el exponente). Misma base: aᵐ · aⁿ = aᵐ⁺ⁿ (se suman los exponentes) y aᵐ : aⁿ = aᵐ⁻ⁿ (se restan). Mismo exponente: aⁿ · bⁿ = (a·b)ⁿ y aⁿ : bⁿ = (a:b)ⁿ.", "kw": [["base"], ["exponente"], ["multiplicacion", "veces"], ["suman"], ["restan"], ["misma base", "mismo exponente"]]}, {"q": "Explica la potencia de una potencia, el exponente 0, el exponente 1 y el exponente negativo con ejemplos.", "ans": "(aᵐ)ⁿ = aᵐ·ⁿ: se multiplican los exponentes, ej. (2³)⁴ = 2¹². a⁰ = 1 (si a ≠ 0) y a¹ = a. Exponente negativo: a⁻ⁿ = 1/aⁿ, ej. 2⁻³ = 1/8 y 10⁻² = 0,01.", "kw": [["multiplican"], ["2¹²", "2^12", "212"], ["a⁰", "a^0", "cero", "1"], ["a¹", "a^1"], ["negativo", "1/"], ["1/8", "0,01"]]}, {"q": "¿Cómo es el signo de una potencia de base negativa? Calcula (−2)³, (−2)⁴ y −2⁴ y explica la diferencia.", "ans": "Base negativa: exponente par → resultado positivo; exponente impar → negativo. (−2)³ = −8, (−2)⁴ = 16. Sin paréntesis, −2⁴ = −(2⁴) = −16, porque el signo no forma parte de la base.", "kw": [["par"], ["impar"], ["positivo"], ["negativo"], ["-8", "−8"], ["16"], ["-16", "−16"], ["parentesis", "base"]]}, {"q": "Simplifica 5⁷ : 5³ · 5² y (2³)⁴ : 2⁵, indicando las propiedades usadas.", "ans": "5⁷ : 5³ · 5² = 5⁷⁻³⁺² = 5⁶ (cociente y producto de la misma base). (2³)⁴ : 2⁵ = 2¹² : 2⁵ = 2⁷ (potencia de una potencia y cociente).", "kw": [["5⁶", "5^6", "56"], ["2⁷", "2^7", "27"], ["restan", "resta"], ["suman", "suma"], ["multiplican", "potencia de una potencia"]]}, {"q": "¿Qué es la notación científica y cómo se escribe? Explica sus partes.", "ans": "La notación científica expresa un número como a · 10ⁿ, con 1 ≤ a < 10 y n entero. a es el coeficiente o mantisa y n el exponente (el orden de magnitud). Se usa para números muy grandes o muy pequeños.", "kw": [["a · 10", "a·10", "10^n", "10ⁿ"], ["1", "10"], ["coeficiente", "mantisa"], ["exponente"], ["grandes", "pequenos"]]}, {"q": "Pasa a notación científica 45.000 y 0,00032, y a decimal 7 · 10⁻³ y 3,2 · 10⁵. Explica el proceso.", "ans": "45.000 = 4,5 · 10⁴ (la coma se mueve 4 lugares a la izquierda). 0,00032 = 3,2 · 10⁻⁴ (4 lugares a la derecha). 7 · 10⁻³ = 0,007 (3 lugares a la izquierda) y 3,2 · 10⁵ = 320.000 (5 lugares a la derecha). Exponente positivo: número grande; negativo: número pequeño.", "kw": [["4,5"], ["10⁴", "10^4"], ["3,2"], ["10⁻⁴", "10^-4"], ["0,007"], ["320.000", "320000"], ["coma"]]}, {"q": "Explica cómo se multiplican y se dividen números en notación científica y calcula (4 · 10³) · (3 · 10⁴) y (6 · 10⁸) : (2 · 10³).", "ans": "Producto: se multiplican los coeficientes y se suman los exponentes: (4 · 10³)(3 · 10⁴) = 12 · 10⁷ = 1,2 · 10⁸. Cociente: se dividen los coeficientes y se restan los exponentes: (6 · 10⁸) : (2 · 10³) = 3 · 10⁵. Si el coeficiente es ≥ 10 se ajusta.", "kw": [["coeficientes"], ["suman"], ["restan"], ["1,2"], ["10⁸", "10^8"], ["3 · 10⁵", "3·10⁵", "10⁵", "10^5"], ["ajust"]]}, {"q": "Explica cómo se suman números en notación científica y calcula 3,2 · 10⁴ + 1,5 · 10⁴ y 2 · 10⁵ + 3 · 10⁴.", "ans": "Hay que igualar los exponentes. Con el mismo exponente: 3,2 · 10⁴ + 1,5 · 10⁴ = 4,7 · 10⁴. Con distinto: 2 · 10⁵ + 3 · 10⁴ = 2 · 10⁵ + 0,3 · 10⁵ = 2,3 · 10⁵.", "kw": [["igual", "mismo exponente"], ["4,7"], ["10⁴", "10^4"], ["2,3"], ["10⁵", "10^5"], ["0,3"]]}, {"q": "¿Cómo se comparan dos números en notación científica? Compara 3 · 10⁵ y 8 · 10⁴ y da el orden de magnitud de cada uno.", "ans": "Se compara primero el exponente: a mayor exponente, mayor número; si coinciden, se compara el coeficiente. 3 · 10⁵ (300.000) > 8 · 10⁴ (80.000). Órdenes de magnitud: 10⁵ y 10⁴.", "kw": [["exponente"], ["mayor"], ["coeficiente"], ["3 · 10⁵", "3·10⁵", "300.000"], ["80.000", "8 · 10⁴"], ["orden de magnitud", "10⁵", "10^5"]]}, {"q": "Escribe en notación científica la velocidad de la luz (300.000 km/s), la distancia Tierra–Sol (150.000.000 km) y el tamaño de un átomo (0,0000000001 m).", "ans": "Velocidad de la luz: 3 · 10⁵ km/s. Distancia Tierra–Sol: 1,5 · 10⁸ km. Tamaño de un átomo: 1 · 10⁻¹⁰ m.", "kw": [["3 · 10⁵", "3·10⁵", "10⁵", "10^5"], ["1,5"], ["10⁸", "10^8"], ["10⁻¹⁰", "10^-10"]]}];
+const SUMMARY=[{"id": "m1", "emoji": "⚡", "title": "1. Qué es una potencia", "tag": "Multiplicar lo mismo muchas veces", "points": [["Potencia", "aⁿ = a · a · … · a (<b>n veces</b>). a = <b>base</b>, n = <b>exponente</b>."], ["⬜ Cuadrado", "a² → área del cuadrado."], ["🧊 Cubo", "a³ → volumen del cubo."], ["🔟 Potencias de 10", "10ⁿ = un <b>1 seguido de n ceros</b>."], ["1️⃣ Exponentes 0 y 1", "<b>a⁰ = 1</b> · <b>a¹ = a</b>."]], "trick": "El exponente NO multiplica la base: 2⁵ = 2·2·2·2·2 = 32, no 2·5 = 10. 😉", "order": {"q": "Ordena de menor a mayor", "items": ["2³ = 8", "3³ = 27", "2⁵ = 32", "10² = 100"]}, "quiz": [["2⁵ vale 10.", false, "Vale 32: 2·2·2·2·2."], ["10³ = 1.000.", true, "Un 1 seguido de 3 ceros."], ["a⁰ = 0.", false, "a⁰ = 1."]]}, {"id": "m2", "emoji": "➕", "title": "2. Propiedades de las potencias", "tag": "Sumar, restar y multiplicar exponentes", "points": [["✖️ Producto, misma base", "<b>Se suman</b> los exponentes: aᵐ·aⁿ = aᵐ⁺ⁿ."], ["➗ Cociente, misma base", "<b>Se restan</b>: aᵐ:aⁿ = aᵐ⁻ⁿ."], ["⚡ Potencia de potencia", "<b>Se multiplican</b>: (aᵐ)ⁿ = aᵐ·ⁿ."], ["🧩 Mismo exponente", "aⁿ·bⁿ = (a·b)ⁿ · aⁿ:bⁿ = (a:b)ⁿ."]], "trick": "Multiplicar potencias = SUMAR exponentes (un nivel más abajo). Potencia de potencia = MULTIPLICAR (un nivel más arriba). 🪜", "quiz": [["3⁴ · 3² = 3⁸.", false, "Se suman: 3⁶."], ["5⁷ : 5³ = 5⁴.", true, "7 − 3 = 4."], ["(2³)⁴ = 2¹².", true, "3 · 4 = 12."]]}, {"id": "m3", "emoji": "🔻", "title": "3. Exponente negativo y signo", "tag": "Invertir y contar paréntesis", "points": [["🔄 Exponente negativo", "<b>a⁻ⁿ = 1/aⁿ</b>. Ej.: 2⁻³ = 1/8."], ["0️⃣,0️⃣1️⃣ 10⁻ⁿ", "10⁻² = <b>0,01</b> · 10⁻³ = 0,001."], ["➖ Base negativa", "Exponente <b>par → +</b> · exponente <b>impar → −</b>."], ["🔔 Paréntesis", "(−2)⁴ = <b>16</b> pero −2⁴ = <b>−16</b>."]], "trick": "Exponente negativo ≠ número negativo: 2⁻³ = 1/8 es positivo. Solo invierte.", "quiz": [["2⁻³ = −8.", false, "Es 1/8."], ["(−2)⁴ = 16.", true, "Exponente par."], ["−3² = 9.", false, "Sin paréntesis es −9."]]}, {"id": "m4", "emoji": "🔬", "title": "4. Notación científica", "tag": "a · 10ⁿ con 1 ≤ a < 10", "points": [["📏 Forma", "<b>a · 10ⁿ</b>, con <b>1 ≤ a &lt; 10</b> y n entero."], ["🔼 Grandes", "Coma a la izquierda → exponente <b>positivo</b>. 45.000 = 4,5·10⁴."], ["🔽 Pequeños", "Coma a la derecha → exponente <b>negativo</b>. 0,00032 = 3,2·10⁻⁴."], ["🔁 A decimal", "Se mueve la coma tantos lugares como diga el exponente."], ["🌌 Para qué", "Números muy grandes o muy pequeños."]], "trick": "Contar saltos de coma: el exponente = nº de saltos; signo + si el número era grande (≥10), − si era pequeño (<1).", "order": {"q": "Ordena los pasos para escribir 45.000 en notación científica", "items": ["Colocar la coma tras la primera cifra: 4,5", "Contar los lugares que se ha movido la coma: 4", "Escribir el exponente positivo: 10⁴", "Resultado: 4,5 · 10⁴"]}, "quiz": [["12 · 10³ está en notación científica.", false, "12 no es menor que 10: 1,2 · 10⁴."], ["0,0008 = 8 · 10⁻⁴.", true, "4 lugares a la derecha."], ["Exponente negativo = número negativo.", false, "Indica un número pequeño."]]}, {"id": "m5", "emoji": "🧮", "title": "5. Operar en notación científica", "tag": "Producto, cociente, suma y comparación", "points": [["✖️ Producto", "Coeficientes <b>se multiplican</b>, exponentes <b>se suman</b>."], ["➗ Cociente", "Coeficientes <b>se dividen</b>, exponentes <b>se restan</b>."], ["➕ Suma", "Primero <b>igualar exponentes</b>."], ["🔧 Ajustar", "Si el coeficiente sale ≥ 10: 12·10⁷ = 1,2·10⁸."], ["⚖️ Comparar", "Mayor <b>exponente</b> → mayor; si empatan, mayor coeficiente."]], "trick": "Producto y cociente: las potencias de 10 usan las mismas reglas que las potencias normales. Suma: ¡mismo exponente o nada!", "quiz": [["(4·10³)·(3·10⁴) = 1,2·10⁸.", true, "12·10⁷ → 1,2·10⁸."], ["(6·10⁸):(2·10³) = 3·10¹¹.", false, "Se restan: 3·10⁵."], ["3·10⁵ > 8·10⁴.", true, "Mayor exponente."]]}];
+const VF=[["2⁵ es igual a 10.", false, "2⁵ = 2·2·2·2·2 = 32.", "⚡"], ["10³ es igual a 1.000.", true, "Un 1 seguido de tres ceros.", "🔟"], ["Cualquier número distinto de 0 elevado a 0 vale 1.", true, "a⁰ = 1.", "1️⃣"], ["a¹ = 1.", false, "a¹ = a.", "1️⃣"], ["3⁴ · 3² = 3⁸.", false, "Se suman los exponentes: 3⁶.", "➕"], ["5⁷ : 5³ = 5⁴.", true, "7 − 3 = 4.", "➖"], ["(2³)⁴ = 2⁷.", false, "Se multiplican: 2¹².", "🪜"], ["(2³)⁴ = 2¹².", true, "3 · 4 = 12.", "🪜"], ["2⁻³ = −8.", false, "2⁻³ = 1/8.", "🔻"], ["10⁻² = 0,01.", true, "1/10².", "0️⃣"], ["(−2)⁴ = 16.", true, "Exponente par → positivo.", "➖"], ["(−2)³ = 8.", false, "Exponente impar → negativo: −8.", "➖"], ["−3² = 9.", false, "Sin paréntesis: −3² = −9.", "🔔"], ["(−3)² = 9.", true, "Con paréntesis, la base es −3.", "🔔"], ["2³ · 5³ = 10³.", true, "Mismo exponente: se multiplican las bases.", "🧩"], ["6⁴ : 3⁴ = 2⁴.", true, "Mismo exponente: se dividen las bases.", "🧩"], ["El cuadrado de 7 es 49.", true, "7² = 49.", "⬜"], ["El volumen de un cubo de arista 3 es 9.", false, "3³ = 27.", "🧊"], ["2³ + 2³ = 2⁶.", false, "2³ + 2³ = 8 + 8 = 16 = 2⁴.", "⚠️"], ["12 · 10³ está en notación científica.", false, "El coeficiente debe estar entre 1 y 10.", "🔬"], ["4,5 · 10⁴ = 45.000.", true, "La coma se mueve 4 lugares a la derecha.", "🔬"], ["0,00032 = 3,2 · 10⁻⁴.", true, "4 lugares a la derecha.", "🔬"], ["Un exponente negativo en notación científica indica un número negativo.", false, "Indica un número pequeño (< 1).", "🔽"], ["Un exponente positivo en notación científica indica un número grande.", true, "Se mueve la coma a la derecha.", "🔼"], ["(4·10³)·(3·10⁴) = 12·10¹².", false, "Se suman exponentes: 12·10⁷ = 1,2·10⁸.", "✖️"], ["(6·10⁸):(2·10³) = 3·10⁵.", true, "8 − 3 = 5.", "➗"], ["Para sumar en notación científica hay que igualar los exponentes.", true, "Si no, no se pueden sumar los coeficientes.", "➕"], ["3,2·10⁴ + 1,5·10⁴ = 4,7·10⁴.", true, "Se suman los coeficientes.", "➕"], ["3·10⁵ es mayor que 8·10⁴.", true, "Mayor exponente.", "⚖️"], ["10⁻⁵ es mayor que 10⁻².", false, "0,00001 < 0,01.", "⚖️"], ["La velocidad de la luz es 3·10⁵ km/s.", true, "300.000 km/s.", "💡"], ["La distancia Tierra–Sol (150.000.000 km) es 1,5·10⁷ km.", false, "Es 1,5·10⁸ km.", "☀️"], ["El diámetro de un átomo (0,0000000001 m) es 1·10⁻¹⁰ m.", true, "10 lugares a la derecha.", "⚛️"]];
+
+
+/* ============ UTILIDADES ============ */
+const $=s=>document.querySelector(s);
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ============ SONIDO Y EFECTOS ============ */
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let AC=null;
+function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==="suspended")AC.resume();return AC}
+function tone(f,d,type,v,delay,slide){const c=ac();if(!c||store.mute)return;const t=c.currentTime+(delay||0);const o=c.createOscillator(),g=c.createGain();o.type=type||"sine";o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v||.12,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.03)}
+function noise(d,v,fq){const c=ac();if(!c||store.mute)return;const n=Math.floor(c.sampleRate*d),b=c.createBuffer(1,n,c.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n);const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=b;f.type="bandpass";f.frequency.value=fq;g.gain.value=v;s.connect(f);f.connect(g);g.connect(c.destination);s.start()}
+const SFX={
+  click(){tone(660,.05,"square",.04)},
+  ok(s){const b=523*Math.pow(2,Math.min(s,8)/12);[1,1.26,1.5].forEach((m,i)=>tone(b*m,.16,"triangle",.13,i*.065))},
+  ko(){tone(230,.3,"sawtooth",.1,0,110);tone(170,.34,"square",.06,.08,70)},
+  tick(){tone(950,.04,"square",.035)},
+  flip(){noise(.14,.07,2600)},
+  star(i){tone(784*Math.pow(2,i/6),.2,"triangle",.13)},
+  win(){[523,659,784,1047,1319].forEach((f,i)=>tone(f,.24,"triangle",.13,i*.1))},
+  lose(){[392,349,294].forEach((f,i)=>tone(f,.32,"sine",.11,i*.18))},
+  level(){[392,523,659,784,1047,1319].forEach((f,i)=>tone(f,.22,"square",.06,i*.08));tone(1568,.6,"triangle",.12,.52)},
+  known(){tone(880,.08,"sine",.11);tone(1320,.16,"sine",.11,.08)},
+  combo(){tone(1047,.12,"square",.06);tone(1568,.22,"square",.06,.1)}
+};
+const cv=document.createElement("canvas");cv.id="fx";document.body.appendChild(cv);
+const cx=cv.getContext("2d");let P=[],raf=0;
+const COL=["#00d4a0","#6ffdd6","#f5c542","#9d7bff","#ff4d6a","#ffffff"];
+function fit(){cv.width=innerWidth;cv.height=innerHeight}fit();addEventListener("resize",fit);
+function burst(x,y,n){if(reduce)return;for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,s=2+Math.random()*6;P.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-3,g:.18,l:55+Math.random()*30,s:4+Math.random()*5,c:COL[i%COL.length],r:Math.random()*6,vr:(Math.random()-.5)*.4})}run()}
+function confetti(n){if(reduce)return;for(let i=0;i<n;i++)P.push({x:Math.random()*innerWidth,y:-10-Math.random()*240,vx:(Math.random()-.5)*3,vy:2+Math.random()*3.5,g:.05,l:150+Math.random()*90,s:5+Math.random()*6,c:COL[i%COL.length],r:Math.random()*6,vr:(Math.random()-.5)*.3});run()}
+function run(){if(!raf)raf=requestAnimationFrame(frame)}
+function frame(){cx.clearRect(0,0,cv.width,cv.height);P=P.filter(p=>p.l>0&&p.y<innerHeight+20);for(const p of P){p.vy+=p.g;p.x+=p.vx;p.y+=p.vy;p.vx*=.995;p.r+=p.vr;p.l--;cx.save();cx.globalAlpha=Math.min(1,p.l/30);cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/3,p.s,p.s*.6);cx.restore()}raf=P.length?requestAnimationFrame(frame):0;if(!raf)cx.clearRect(0,0,cv.width,cv.height)}
+let BQ=[],BB=false;
+function showBanner(t,sub){if(BQ.length<3)BQ.push([t,sub]);if(!BB)nextB()}
+function nextB(){const x=BQ.shift();if(!x){BB=false;return}BB=true;const b=document.createElement("div");b.className="banner";b.innerHTML="<div>"+x[0]+(x[1]?"<small>"+x[1]+"</small>":"")+"</div>";document.body.appendChild(b);setTimeout(()=>{b.remove();nextB()},1450)}
+function bumpEl(el){if(!el)return;el.classList.remove("bump");void el.offsetWidth;el.classList.add("bump")}
+function countUp(el,a,b,ms,dec){if(!el)return;if(reduce){el.textContent=b.toFixed(dec);return}const t0=performance.now();(function st(t){const k=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-k,3);el.textContent=(a+(b-a)*e).toFixed(dec);if(k<1)requestAnimationFrame(st)})(t0)}
+function shakeCard(){const c=document.querySelector("main .card");if(!c)return;c.classList.remove("shake");void c.offsetWidth;c.classList.add("shake")}
+document.addEventListener("click",e=>{ac();if(e.target.closest(".mission,.big-btn,.chip,.mini,.exit,.nav button"))SFX.click()},true);
+const KEY=APP.key;
+let store={};
+try{store=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+store.tests=store.tests||{};store.known=store.known||{};store.xp=store.xp||0;store.answered=store.answered||0;store.correct=store.correct||0;store.bestStreak=store.bestStreak||0;store.fails=store.fails||[];store.hist=store.hist||[];store.sum=store.sum||{};store.vfbest=store.vfbest||0;store.vffail=store.vffail||[];store.sx=store.sx||{};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
+const LVL=150;
+const level=()=>Math.floor(store.xp/LVL)+1;
+let shown=store.xp;
+function paintWallet(anim){const el=$("#xp");$("#lvl").textContent="Nv "+level();if(!anim||reduce){shown=store.xp;el.textContent=store.xp+" XP";return}const from=shown,to=store.xp,t0=performance.now();bumpEl(el.parentNode);(function st(t){const k=Math.min(1,(t-t0)/450);shown=Math.round(from+(to-from)*k);el.textContent=shown+" XP";if(k<1)requestAnimationFrame(st)})(t0)}
+function levelUp(){SFX.level();showBanner("NIVEL "+level(),"¡SUBES DE NIVEL!");confetti(170)}
+function addXP(n){const l0=level();store.xp+=n;save();paintWallet(true);if(level()>l0)levelUp()}
+$("#snd").textContent=store.mute?"🔇":"🔊";
+$("#snd").onclick=()=>{store.mute=!store.mute;save();$("#snd").textContent=store.mute?"🔇":"🔊";if(!store.mute)SFX.click()};
+const ALLQ=()=>[...MODELS,...TOPICS].flatMap(x=>x.qs);
+document.title=APP.title;$("#brand").textContent=APP.short;
+const app=$("#app");
+let timer=null;
+const stopTimer=()=>{if(timer){clearInterval(timer);timer=null}};
+
+function go(v){
+  stopTimer();
+  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
+  if(v==="sum")SM.open=-1;({home:viewHome,sum:viewSummary,vf:viewVF,tests:viewTests,cards:viewCards,dev:viewDev,stats:viewStats})[v]();
+  window.scrollTo(0,0);
+}
+$("#nav").onclick=e=>{const b=e.target.closest("button");if(b)go(b.dataset.v)};
+paintWallet();
+
+/* ============ INICIO ============ */
+function viewHome(){
+  const acc=store.answered?Math.round(store.correct/store.answered*100)+"%":"—";
+  const into=store.xp%LVL;
+  app.innerHTML=`<div class="hero"><h1>${APP.h1}</h1><p>${APP.sub}</p>
+   <div class="actions"><button class="big-btn play" id="h-play">Jugar test mixto</button><button class="big-btn alt" id="h-sum">📖 Resumen</button><button class="big-btn alt" id="h-vf">⚡ V/F</button><button class="big-btn alt" id="h-cards">Tarjetas</button></div>
+   <div class="lvl"><div class="row mut" style="justify-content:space-between;margin-bottom:6px"><span>Nivel ${level()}</span><span style="font-family:var(--mono)">${into}/${LVL} XP</span></div><div class="bar"><i style="width:${into/LVL*100}%"></i></div></div>
+   <div class="stats"><div class="pill"><div class="l">XP total</div><div class="v g">${store.xp}</div></div><div class="pill"><div class="l">Mejor racha</div><div class="v y">${store.bestStreak}</div></div><div class="pill"><div class="l">Precisión</div><div class="v p">${acc}</div></div><div class="pill"><div class="l">Por repasar</div><div class="v r">${store.fails.length}</div></div></div></div>`;
+  $("#h-play").onclick=()=>startTest("mix",false,false);
+  $("#h-cards").onclick=()=>go("cards");$("#h-sum").onclick=()=>go("sum");$("#h-vf").onclick=()=>go("vf");
+}
+
+/* ============ TESTS ============ */
+let T=null;
+function viewTests(){
+  const best=(k,n)=>{const r=store.tests[k];return r?`<span class="best">★ ${r.best}/${r.n||n}</span>`:`<span>sin jugar</span>`};
+  const mission=(id,icon,name,n,k)=>`<button class="card mission" data-m="${id}"><b>${icon} ${esc(name)}</b><div class="meta"><span>${n} preguntas</span>${best(k,n)}</div></button>`;
+  app.innerHTML=`<h2 style="margin-top:0">Elige tu misión</h2>
+   <div class="opts"><label class="toggle"><input type="checkbox" id="exam"><span><b>Modo examen</b><br><span class="mut">Sin feedback hasta el final; la corrección con explicaciones sale al terminar.</span></span></label>
+   <label class="toggle"><input type="checkbox" id="reto"><span><b>Reto contrarreloj</b><br><span class="mut">20 segundos por pregunta. Si se acaba el tiempo, cuenta como fallo.</span></span></label></div>
+   ${TOPICS.length?`<h2>Por apartados</h2><div class="grid">${TOPICS.map((m,i)=>mission("t"+i,"📚",m.name,m.qs.length,"mt"+i)).join("")}</div>`:""}
+   <h2>Modelos de examen</h2><div class="grid">${MODELS.map((m,i)=>mission(String(i),"📝",m.name,m.qs.length,"m"+i)).join("")}
+   <button class="card mission" data-m="mix"><b>🎲 Mixto</b><div class="meta"><span>20 al azar</span><span>de todos</span></div></button>
+   <button class="card mission" data-m="fails"><b>🔁 Repasar fallos</b><div class="meta"><span>${store.fails.length} guardadas</span><span></span></div></button></div>`;
+  app.onclick=e=>{const c=e.target.closest(".mission");if(c)startTest(c.dataset.m,$("#exam").checked,$("#reto").checked)};
+}
+function startTest(m,exam,reto){
+  const all=ALLQ();let qs,name,key;
+  if(m==="mix"){qs=shuffle(all).slice(0,20);name="Mixto";key="mix"}
+  else if(m==="fails"){qs=all.filter(q=>store.fails.includes(q.q));name="Repaso de fallos";key="fails";if(!qs.length){app.innerHTML=`<div class="card res"><div class="stars">🎉</div><b>No tienes fallos guardados.</b><p class="mut">Juega un test y vuelve aquí.</p><div class="actions"><button class="big-btn play" id="b">Ver tests</button></div></div>`;$("#b").onclick=()=>go("tests");return}}
+  else if(m[0]==="t"){const t=TOPICS[+m.slice(1)];qs=t.qs.slice();name=t.name;key="mt"+m.slice(1)}
+  else{qs=MODELS[+m].qs.slice();name=MODELS[+m].name;key="m"+m}
+  qs=shuffle(qs).map(q=>({...q,opts:shuffle([q.ok,...q.bad])}));
+  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.v==="tests"));
+  T={key,name,exam,reto,qs,i:0,ans:[],locked:false,streak:0,best:0,xp:0};
+  renderQ();
+}
+function hud(){return `<div class="hud"><div class="pill"><div class="l">Pregunta</div><div class="v">${T.i+1}/${T.qs.length}</div></div>
+ <div class="pill"><div class="l">Racha</div><div class="v y" id="h-s">${T.exam?"—":"🔥 "+T.streak}</div></div>
+ <div class="pill"><div class="l">XP</div><div class="v g" id="h-x">${T.exam?"—":"+"+T.xp}</div></div><span class="sp"></span><button class="exit" id="quit">Salir</button></div>`}
+function renderQ(){
+  stopTimer();
+  const q=T.qs[T.i],n=T.qs.length;T.locked=false;
+  app.innerHTML=`${hud()}<div class="timebar"><i id="tf" style="width:${T.reto?100:(T.i/n*100)}%"></i></div>
+  <div class="card"><div class="sec">${esc(T.name)}${T.exam?" · examen":""}${T.reto?" · reto":""}</div><div class="q">${esc(q.q)}</div>
+  <div id="opts">${q.opts.map((o,k)=>`<button class="opt" data-k="${k}"><span class="k">${"ABCD"[k]}</span><span>${esc(o)}</span></button>`).join("")}</div>
+  <div id="fb"></div><div class="row" style="margin-top:12px"><span class="sp"></span><button class="big-btn play" id="next" hidden style="padding:12px 22px;font-size:.95rem"></button></div></div>`;
+  $("#quit").onclick=()=>{stopTimer();go("tests")};
+  $("#opts").onclick=e=>{const b=e.target.closest(".opt");if(b)pick(+b.dataset.k,b)};
+  $("#next").onclick=nextQ;
+  if(T.reto){T.t0=Date.now();timer=setInterval(()=>{const f=Math.max(0,1-(Date.now()-T.t0)/20000);const el=$("#tf");if(!el){stopTimer();return}el.style.width=f*100+"%";el.classList.toggle("low",f<.3);const sc=Math.ceil(f*20);if(sc<=5&&sc!==T.ls){T.ls=sc;SFX.tick()}if(f<=0){stopTimer();timeout()}},100)}
+}
+function nextQ(){if(T.i+1<T.qs.length){T.i++;renderQ()}else finish()}
+function showNext(){const nx=$("#next");nx.hidden=false;nx.textContent=T.i+1<T.qs.length?"Siguiente →":"Ver resultado"}
+function reveal(q,k){
+  T.locked=true;stopTimer();
+  document.querySelectorAll(".opt").forEach((b,j)=>{b.disabled=true;b.classList.remove("sel");if(q.opts[j]===q.ok)b.classList.add("ok");else if(j===k)b.classList.add("ko")});
+}
+function timeout(){
+  const q=T.qs[T.i];
+  if(T.exam){nextQ();return}
+  T.ans[T.i]=undefined;T.streak=0;reveal(q,-1);SFX.ko();shakeCard();
+  $("#fb").innerHTML=`<div class="fb ko"><b class="t">Tiempo agotado</b><br>Respuesta correcta: <b>${esc(q.ok)}</b><br><br><b>¿Por qué?</b> ${esc(q.why)}</div>`;
+  $("#h-s").textContent="🔥 0";showNext();
+}
+function pick(k,btn){
+  const q=T.qs[T.i];
+  if(T.exam){T.ans[T.i]=k;document.querySelectorAll(".opt").forEach((b,j)=>b.classList.toggle("sel",j===k));showNext();return}
+  if(T.locked)return;
+  T.ans[T.i]=k;reveal(q,k);
+  const good=q.opts[k]===q.ok;
+  if(good){
+    T.streak++;T.best=Math.max(T.best,T.streak);
+    const g=10+Math.min(T.streak-1,5)*2;T.xp+=g;addXP(g);
+    SFX.ok(T.streak);const r=btn.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,16);if([3,5,7,10,15,20].includes(T.streak)){showBanner("COMBO x"+T.streak,"🔥 EN RACHA");SFX.combo();burst(innerWidth/2,innerHeight/3,60)}
+    const p=document.createElement("div");p.className="pop";p.textContent="+"+g+(T.streak>1?" 🔥":"");p.style.left=r.left+r.width/2-20+"px";p.style.top=r.top+"px";document.body.appendChild(p);setTimeout(()=>p.remove(),900);
+    $("#fb").innerHTML=`<div class="fb ok"><b class="t">¡Correcto!</b><br>${esc(q.why)}</div>`;
+  }else{
+    T.streak=0;SFX.ko();if(navigator.vibrate)navigator.vibrate(120);shakeCard();
+    $("#fb").innerHTML=`<div class="fb ko"><b class="t">Fallo</b> · la correcta es:<br><b>${esc(q.ok)}</b><br><br><b>¿Por qué?</b> ${esc(q.why)}</div>`;
+  }
+  $("#h-s").textContent="🔥 "+T.streak;bumpEl($("#h-s"));bumpEl($("#h-x"));$("#h-x").textContent="+"+T.xp;showNext();
+}
+document.addEventListener("keydown",e=>{
+  if(!T||!$("#opts")||e.target.tagName==="TEXTAREA"||e.target.tagName==="INPUT")return;
+  if("1234".includes(e.key)){const b=document.querySelectorAll(".opt")[+e.key-1];if(b&&!b.disabled)b.click()}
+  else if(e.key==="Enter"){const nx=$("#next");if(nx&&!nx.hidden)nx.click()}
+});
+function finish(){
+  stopTimer();
+  const n=T.qs.length;
+  const wrong=T.qs.filter((q,i)=>q.opts[T.ans[i]]!==q.ok);
+  const sc=n-wrong.length;
+  let gain=T.xp;
+  if(T.exam){gain=sc*10;addXP(gain)}
+  if(sc===n&&n>=10){gain+=50;addXP(50)}
+  store.fails=store.fails.filter(f=>!T.qs.some(q=>q.q===f));wrong.forEach(q=>store.fails.push(q.q));
+  const r=store.tests[T.key]||{best:0,tries:0};r.tries++;r.best=Math.max(r.best,sc);r.last=sc;r.n=n;store.tests[T.key]=r;
+  store.answered+=n;store.correct+=sc;store.bestStreak=Math.max(store.bestStreak,T.best);
+  store.hist=store.hist.concat({name:T.name,sc,n,d:new Date().toLocaleDateString("es-ES")}).slice(-30);
+  save();paintWallet();
+  const pct=sc/n,nota=(pct*10).toFixed(1),stars=pct>=.9?3:pct>=.7?2:pct>=.5?1:0;
+  const C=2*Math.PI*60,col=pct>=.7?"var(--accent)":pct>=.5?"var(--yellow)":"var(--red)";
+  app.innerHTML=`<div class="card res"><div class="sec">${esc(T.name)}</div>
+   <svg class="ring" viewBox="0 0 150 150"><circle cx="75" cy="75" r="60" fill="none" stroke="var(--surface2)" stroke-width="12"/><circle id="arc" cx="75" cy="75" r="60" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 ${C}" style="transition:stroke-dasharray 1.2s cubic-bezier(.2,.8,.3,1)" transform="rotate(-90 75 75)"/><text x="75" y="72" text-anchor="middle" font-size="30" fill="var(--text)" id="nota">0.0</text><text x="75" y="96" text-anchor="middle" font-size="12" fill="var(--text2)">${sc}/${n}</text></svg>
+   <div class="stars">${[0,1,2].map(i=>`<span class="${i<stars?"star":""}" style="${i<stars?"animation-delay:"+(.5+i*.35)+"s":"color:var(--text3)"}">★</span>`).join("")}</div>
+   <div class="stats"><div class="pill"><div class="l">XP ganada</div><div class="v g">+${gain}</div></div><div class="pill"><div class="l">Mejor racha</div><div class="v y">${T.exam?"—":T.best}</div></div><div class="pill"><div class="l">Nivel</div><div class="v p">${level()}</div></div></div>
+   <p class="mut" style="margin-top:12px">${sc===n?"¡Perfecto! Bonus de +50 XP.":pct>=.5?"Aprobado. Repasa los fallos de abajo.":"A repasar un poco más. Tú puedes."}</p>
+   <div class="actions"><button class="big-btn play" id="again">Jugar otra vez</button><button class="big-btn alt" id="back">Menú</button></div></div>
+   ${wrong.length?`<h2>Tus fallos (${wrong.length})</h2>`+wrong.map(q=>`<div class="card rev" style="margin-bottom:10px"><div class="tit">${esc(q.q)}</div>
+     <div class="fb ko">Tu respuesta: ${esc(q.opts[T.ans[T.qs.indexOf(q)]]??"(sin responder)")}</div>
+     <div class="fb ok" style="margin-top:8px"><b class="t">Correcta</b><br><b>${esc(q.ok)}</b><br><span class="mut">${esc(q.why)}</span></div></div>`).join(""):""}`;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{const arc=$("#arc");if(arc)arc.setAttribute("stroke-dasharray",(C*pct)+" "+C)}));
+  countUp($("#nota"),0,+nota,1100,1);
+  [0,1,2].forEach(i=>{if(i<stars)setTimeout(()=>SFX.star(i),520+i*350)});
+  if(pct>=.7){setTimeout(()=>{SFX.win();confetti(pct===1?280:150);if(pct===1)showBanner("¡PERFECTO!","+50 XP")},350)}else if(pct<.5)SFX.lose();
+  const m=T.key;$("#again").onclick=()=>startTest(m.startsWith("mt")?"t"+m.slice(2):m.startsWith("m")&&m!=="mix"?m.slice(1):m,T.exam,T.reto);
+  $("#back").onclick=()=>go("tests");
+}
+
+/* ============ TARJETAS ============ */
+let C={sec:"Todas",i:0,onlyReview:false};
+function viewCards(){
+  const secs=["Todas",...new Set(CARDS.map(c=>c[2]))];
+  const pool=CARDS.map((c,id)=>({c,id})).filter(x=>(C.sec==="Todas"||x.c[2]===C.sec)&&(!C.onlyReview||!store.known[x.id]));
+  if(C.i>=pool.length)C.i=0;
+  const cur=pool[C.i];
+  const kn=Object.values(store.known).filter(Boolean).length;
+  app.innerHTML=`<div class="chips">${secs.map(s=>`<button class="chip ${s===C.sec?"on":""}" data-s="${esc(s)}">${esc(s)}</button>`).join("")}</div>
+  <div class="row"><label class="mut" style="cursor:pointer"><input type="checkbox" id="rev" ${C.onlyReview?"checked":""} style="accent-color:var(--accent)"> Solo las que aún no sé</label><span class="sp"></span><div class="pill"><div class="l">Dominadas</div><div class="v g">${kn}/${CARDS.length}</div></div></div>
+  ${cur?`<div class="flash"><div class="flip" id="flip"><div class="face front"><div class="sec">${esc(cur.c[2])}</div>${esc(cur.c[0])}<div class="hint">toca para girar · desliza ← repasar / me la sé →</div></div><div class="face back">${esc(cur.c[1])}</div></div></div>
+  <div class="row"><button class="mini" id="prev">←</button><span class="mut" style="font-family:var(--mono)">${C.i+1}/${pool.length}</span><button class="mini" id="nx">→</button><span class="sp"></span><button class="mini" id="rv">🔁 Repasar</button><button class="big-btn play" id="kn" style="padding:10px 18px;font-size:.9rem">✓ Me la sé</button></div>
+  <div class="row" style="margin-top:10px"><button class="mini" id="sh">🔀 Aleatoria</button></div>`:`<div class="card res"><div class="stars">🎉</div>No quedan tarjetas pendientes en esta selección.</div>`}`;
+  app.onclick=e=>{const ch=e.target.closest(".chip");if(ch){C.sec=ch.dataset.s;C.i=0;viewCards()}};
+  $("#rev").onchange=e=>{C.onlyReview=e.target.checked;C.i=0;viewCards()};
+  if(!cur)return;
+  (function(){const z=$(".flash");let x0=null,dx=0,t0=0,moved=false;
+  z.onpointerdown=e=>{x0=e.clientX;dx=0;moved=false;t0=performance.now();z.setPointerCapture(e.pointerId);z.style.transition="none"};
+  z.onpointermove=e=>{if(x0===null)return;dx=e.clientX-x0;if(Math.abs(dx)>8)moved=true;z.style.transform=`translateX(${dx}px) rotate(${dx/22}deg)`;const k=Math.min(1,Math.abs(dx)/60);z.style.filter=dx>0?"drop-shadow(0 0 "+(22*k)+"px rgba(0,212,160,.6))":dx<0?"drop-shadow(0 0 "+(22*k)+"px rgba(255,77,106,.6))":""};
+  const end=()=>{if(x0===null)return;const d=dx,v=d/(performance.now()-t0+1);x0=null;
+    if(Math.abs(d)>60||(Math.abs(d)>25&&Math.abs(v)>.55)){z.style.filter="";d>0?$("#kn").click():$("#rv").click()}
+    else{z.style.transition="transform .22s,filter .22s";z.style.transform="";z.style.filter="";if(Math.abs(d)<=8){SFX.flip();$("#flip").classList.toggle("on")}}
+    setTimeout(()=>{moved=false},0)};
+  z.onpointerup=end;z.onpointercancel=end;
+})();
+  const mv=d=>{C.i=(C.i+d+pool.length)%pool.length;viewCards()};
+  $("#prev").onclick=()=>mv(-1);$("#nx").onclick=()=>mv(1);
+  $("#kn").onclick=()=>{if(!store.known[cur.id])addXP(3);store.known[cur.id]=true;save();SFX.known();const r=$(".flash").getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,24);$(".flash").classList.add("fly");setTimeout(()=>{if(!$(".flash"))return;if(!C.onlyReview)C.i=(C.i+1)%pool.length;viewCards()},reduce?0:380)};
+  $("#rv").onclick=()=>{store.known[cur.id]=false;save();mv(1)};
+  $("#sh").onclick=()=>{C.i=Math.floor(Math.random()*pool.length);viewCards()};
+}
+
+/* ============ DESARROLLO ============ */
+let D={i:0};
+function viewDev(){
+  const d=DEV[D.i];
+  app.innerHTML=`<div class="card"><div class="row"><div class="sec" style="margin:0">Pregunta de desarrollo</div><span class="sp"></span><span class="mut" style="font-family:var(--mono)">${D.i+1}/${DEV.length}</span></div>
+  <div class="q" style="margin-top:10px">${esc(d.q)}</div>
+  <textarea id="txt" placeholder="Escribe aquí tu respuesta…">${esc(store["dev"+D.i]||"")}</textarea>
+  <div class="row" style="margin-top:12px"><button class="mini" id="p">←</button><button class="mini" id="n">→</button><span class="sp"></span><button class="big-btn play" id="chk" style="padding:11px 22px;font-size:.95rem">Comprobar</button></div>
+  <div id="res"></div></div>`;
+  $("#txt").oninput=e=>{store["dev"+D.i]=e.target.value;save()};
+  $("#p").onclick=()=>{D.i=(D.i+DEV.length-1)%DEV.length;viewDev()};
+  $("#n").onclick=()=>{D.i=(D.i+1)%DEV.length;viewDev()};
+  $("#chk").onclick=()=>{
+    const t=norm($("#txt").value);
+    const hits=d.kw.map(g=>g.some(w=>t.includes(norm(w))));
+    const ok=hits.filter(Boolean).length;
+    const k="devdone"+D.i;const pass=ok>=Math.ceil(d.kw.length*.6);if(pass&&!store[k]){store[k]=1;addXP(15)}if(pass){SFX.win();confetti(70)}
+    $("#res").innerHTML=`<p style="margin-top:14px"><b style="font-family:var(--mono)">Conceptos clave: ${ok}/${d.kw.length}</b></p><div>${d.kw.map((g,i)=>`<span class="kw ${hits[i]?"has":"no"}">${hits[i]?"✓":"✗"} ${esc(g[0])}</span>`).join("")}</div>
+    <p class="mut" style="margin-top:8px">Detección automática por palabras: si lo explicaste con otras, compara con el modelo.${ok>=Math.ceil(d.kw.length*.6)?" (+15 XP la primera vez)":""}</p>
+    <div class="model-ans"><b>Respuesta modelo</b>\n${esc(d.ans)}</div>`;
+  };
+}
+
+/* ============ PROGRESO ============ */
+function viewStats(){
+  const k=Object.values(store.known).filter(Boolean).length;
+  const acc=store.answered?Math.round(store.correct/store.answered*100)+"%":"—";
+  const row=(name,key,n)=>{const r=store.tests[key];const p=r?r.best/(r.n||n)*100:0;return `<div style="margin-bottom:12px"><div class="row mut" style="justify-content:space-between;margin-bottom:4px"><span style="color:var(--text)">${esc(name)}</span><span style="font-family:var(--mono)">${r?`★ ${r.best}/${r.n} · ${r.tries}x`:"sin jugar"}</span></div><div class="bar"><i style="width:${p}%"></i></div></div>`};
+  app.innerHTML=`<div class="stats" style="margin-top:0"><div class="pill"><div class="l">Nivel</div><div class="v p">${level()}</div></div><div class="pill"><div class="l">XP</div><div class="v g">${store.xp}</div></div><div class="pill"><div class="l">Precisión</div><div class="v y">${acc}</div></div><div class="pill"><div class="l">Tarjetas</div><div class="v g">${k}/${CARDS.length}</div></div><div class="pill"><div class="l">Por repasar</div><div class="v r">${store.fails.length}</div></div></div>
+  ${TOPICS.length?`<h2>Por apartados</h2><div class="card">${TOPICS.map((m,i)=>row(m.name,"mt"+i,m.qs.length)).join("")}</div>`:""}
+  <h2>Modelos de examen</h2><div class="card">${MODELS.map((m,i)=>row(m.name,"m"+i,m.qs.length)).join("")}</div>
+  <h2>Últimos intentos</h2><div class="card hist">${store.hist.slice().reverse().slice(0,10).map(h=>`<p><span>${h.d} · ${esc(h.name)}</span><span>${h.sc}/${h.n}</span></p>`).join("")||'<span class="mut">Todavía no hay intentos.</span>'}</div>
+  <div class="row" style="margin-top:16px"><button class="mini" id="rst" style="color:var(--red)">Borrar progreso</button><span class="mut" id="rstmsg"></span></div>`;
+  let armed=false;$("#rst").onclick=()=>{if(!armed){armed=true;$("#rst").textContent="¿Seguro? Pulsa otra vez";return}store={tests:{},known:{},xp:0,answered:0,correct:0,bestStreak:0,fails:[],hist:[],sum:{},sx:{},vfbest:0,vffail:[]};save();paintWallet();viewStats()};
+}
+
+/* ============ RESUMEN INTERACTIVO ============ */
+let SM={open:-1};
+function viewSummary(){
+  if(typeof SUMMARY==="undefined"||!SUMMARY.length){app.innerHTML='<div class="card res">Aún no hay resumen para esta guía.</div>';return}
+  if(SM.open>=0)return openPoint(SM.open);
+  const done=SUMMARY.filter(s=>store.sum[s.id]).length,n=SUMMARY.length;
+  app.innerHTML=`<h2 style="margin-top:0">📖 Resumen interactivo</h2><p class="mut">Un punto = una misión: gira las tarjetas, aprende el truco, ordena los pasos y supera el mini-reto. Cada punto dominado da XP.</p>
+  <div class="row mut" style="justify-content:space-between;margin:12px 0 6px"><span>Progreso</span><span style="font-family:var(--mono)">${done}/${n} dominados</span></div><div class="bar" style="margin-bottom:16px"><i style="width:${done/n*100}%"></i></div>
+  <div class="grid">${SUMMARY.map((s,i)=>`<button class="card mission" data-i="${i}"><b>${s.emoji} ${esc(s.title)}</b><div class="mut" style="font-size:.84rem">${esc(s.tag)}</div><div class="meta"><span>${s.points.length} claves${s.order?" · ordena":""}</span><span class="best">${store.sum[s.id]?"✓ dominado":"★ por jugar"}</span></div></button>`).join("")}</div>`;
+  app.onclick=e=>{const c=e.target.closest(".mission");if(c){SM.open=+c.dataset.i;viewSummary()}};
+}
+function openPoint(i){
+  const s=SUMMARY[i],n=s.points.length;
+  const revealed=new Set();
+  const ord=s.order?shuffle(s.order.items.map((t,k)=>({t,k}))):null;
+  app.innerHTML=`<button class="mini" id="sback">← Todos los puntos</button>
+  <div class="card" style="margin-top:12px;text-align:center"><div class="emo">${s.emoji}</div><h2 style="margin:8px 0 4px">${esc(s.title)}</h2><p class="mut">${esc(s.tag)}</p></div>
+  <h2>Lo esencial <span class="mut" id="revc" style="font-family:var(--mono);font-size:.8rem">0/${n}</span></h2>
+  <div class="grid fl">${s.points.map((p,k)=>`<button class="fc" data-k="${k}"><span class="ff">${p[0]}</span><span class="fb2">${p[1]}</span></button>`).join("")}</div>
+  <div class="card trick"><div class="sec" style="color:var(--yellow)">💡 Truco para recordar</div>${s.trick}</div>
+  ${ord?`<h2>🧩 ${esc(s.order.q)}</h2><div class="card"><p class="mut" id="ordmsg">Toca los pasos en el orden correcto. Siguiente: paso 1.</p><div class="ord" id="ord">${ord.map(o=>`<button class="ordb" data-k="${o.k}">${esc(o.t)}</button>`).join("")}</div></div>`:""}
+  <h2>⚡ Mini-reto: ¿verdadero o falso?</h2>
+  ${s.quiz.map((q,k)=>`<div class="card vf" data-k="${k}"><div>${q[0]}</div><div class="row"><button class="mini" data-a="1">Verdadero</button><button class="mini" data-a="0">Falso</button></div><div class="vfb"></div></div>`).join("")}
+  <div class="actions sumdone"><button class="big-btn play" id="sdone">${store.sum[s.id]?"✓ Ya dominado · siguiente":"✓ ¡Dominado! (+10 XP)"}</button></div>`;
+  $("#sback").onclick=()=>{SM.open=-1;viewSummary()};
+  document.querySelectorAll(".fc").forEach(b=>b.onclick=()=>{
+    const k=+b.dataset.k;SFX.flip();b.classList.toggle("on");
+    if(b.classList.contains("on"))revealed.add(k);
+    $("#revc").textContent=revealed.size+"/"+n;
+    if(revealed.size===n&&!store.sx["r"+s.id]){store.sx["r"+s.id]=1;addXP(5);showBanner("¡TODAS GIRADAS!","+5 XP");SFX.combo()}
+  });
+  if(ord){
+    let nxt=0;
+    $("#ord").onclick=e=>{
+      const b=e.target.closest(".ordb");if(!b||b.disabled)return;
+      if(+b.dataset.k===nxt){
+        nxt++;b.disabled=true;b.classList.add("good");b.innerHTML=`<span class="n">${nxt}</span>`+b.innerHTML;SFX.ok(nxt);
+        const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,10);
+        if(nxt===ord.length){$("#ordmsg").textContent="¡Orden perfecto! 🎉";SFX.win();confetti(90);if(!store.sx["o"+s.id]){store.sx["o"+s.id]=1;addXP(8)}}
+        else $("#ordmsg").textContent="¡Bien! Siguiente: paso "+(nxt+1)+".";
+      }else{b.classList.remove("bad");void b.offsetWidth;b.classList.add("bad");SFX.ko();$("#ordmsg").textContent="Ese no va ahora. Siguiente: paso "+(nxt+1)+"."}
+    };
+  }
+  document.querySelectorAll(".vf").forEach(card=>{
+    const q=s.quiz[+card.dataset.k];
+    card.onclick=e=>{
+      const b=e.target.closest("button[data-a]");if(!b||card.dataset.done)return;
+      card.dataset.done=1;const ans=b.dataset.a==="1",ok=ans===q[1];
+      card.querySelectorAll("button").forEach(x=>{x.disabled=true;if((x.dataset.a==="1")===q[1])x.classList.add("right");else if(x===b)x.classList.add("wrong")});
+      card.querySelector(".vfb").innerHTML=(ok?"<b style='color:var(--accent)'>¡Correcto!</b> ":"<b style='color:var(--red)'>Ojo:</b> ")+esc(q[2]);
+      if(ok){SFX.ok(2);const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top,12);const k="v"+s.id+card.dataset.k;if(!store.sx[k]){store.sx[k]=1;addXP(3)}}else SFX.ko();
+    };
+  });
+  $("#sdone").onclick=()=>{
+    if(!store.sum[s.id]){store.sum[s.id]=1;addXP(10);save();SFX.win();confetti(120);showBanner("¡PUNTO DOMINADO!","+10 XP")}
+    setTimeout(()=>{SM.open=(i+1<SUMMARY.length)?i+1:-1;viewSummary();window.scrollTo(0,0)},store.sum[s.id]&&!reduce?900:0);
+  };
+  window.scrollTo(0,0);
+}
+
+/* ============ JUEGO V/F (desliza: derecha = verdadero, izquierda = falso) ============ */
+const EMO=["🤔","😎","🧠","⚡","🎯","🔥","🌟","🤓","🎲","🚀","💡","🧩","🦾","🧪","🎮"];
+function autoVF(){
+  const out=[];
+  ALLQ().forEach((q,ix)=>{
+    const stem=q.q.trim();
+    if(stem.length>125||q.ok.length>105)return;
+    const sep=/[…:.]$/.test(stem)?" ":" ➜ ";
+    const e=EMO[(ix*7)%EMO.length];
+    out.push([stem+sep+q.ok,true,q.why,e]);
+    const w=q.bad[ix%q.bad.length];
+    if(w&&w.length<=105)out.push([stem+sep+w,false,"Lo correcto: «"+q.ok+"». "+q.why,e]);
+  });
+  return out;
+}
+let _vfall=null;
+function allVF(){
+  if(_vfall)return _vfall;
+  const base=(typeof VF!=="undefined")?VF:[];const seen=new Set(base.map(x=>x[0]));const arr=base.slice();
+  autoVF().forEach(x=>{if(!seen.has(x[0])){seen.add(x[0]);arr.push(x)}});
+  return _vfall=arr;
+}
+let V=null;
+function viewVF(){
+  const N=allVF().length;
+  if(!N){app.innerHTML='<div class="card res">Aún no hay V/F.</div>';return}
+  app.innerHTML=`<div class="hero" style="padding-top:6px"><div class="emo">⚡</div><h1 style="font-size:clamp(1.7rem,6vw,2.3rem)">Verdadero <span>o falso</span></h1>
+  <p><b>Desliza la tarjeta</b>: a la <b style="color:var(--accent)">derecha = VERDADERO ✓</b> · a la <b style="color:var(--red)">izquierda = FALSO ✗</b>. Sin esperas: cada frase trae su truco para que no se te olvide.</p>
+  <div class="stats"><div class="pill"><div class="l">Frases</div><div class="v g">${N}</div></div><div class="pill"><div class="l">Mejor racha</div><div class="v y">${store.vfbest}</div></div><div class="pill"><div class="l">Por repasar</div><div class="v r">${store.vffail.length}</div></div></div>
+  <div class="actions" style="flex-direction:column;align-items:center"><button class="big-btn play" id="vall">🏁 Todas de golpe (${N})</button><div class="row" style="justify-content:center"><button class="big-btn alt" id="v20">⚡ Ronda de 20</button><button class="big-btn alt" id="vsv">❤️ Supervivencia</button><button class="big-btn alt" id="vrev" ${store.vffail.length?"":"disabled"}>🔁 Mis fallos</button></div></div></div>`;
+  $("#vall").onclick=()=>startVF("all");$("#v20").onclick=()=>startVF("20");$("#vsv").onclick=()=>startVF("surv");$("#vrev").onclick=()=>startVF("rev");
+}
+function startVF(mode){
+  let pool=allVF().slice();
+  if(mode==="rev")pool=pool.filter(v=>store.vffail.includes(v[0]));
+  pool=shuffle(pool);if(mode==="20")pool=pool.slice(0,20);
+  V={mode,q:pool,i:-1,lives:3,score:0,streak:0,best:0,xp:0,miss:[],lock:false,prev:null};
+  app.innerHTML=`<div class="hud"><div class="pill"><div class="l">Frase</div><div class="v" id="vn">0/${pool.length}</div></div><div class="pill"><div class="l">${mode==="surv"?"Vidas":"Fallos"}</div><div class="v hearts" id="vl"></div></div><div class="pill"><div class="l">Racha</div><div class="v y" id="vs">🔥 0</div></div><div class="pill"><div class="l">Aciertos</div><div class="v g" id="vk">0</div></div><span class="sp"></span><button class="exit" id="vq">Salir</button></div>
+  <div class="timebar"><i id="vp" style="width:0"></i></div>
+  <div class="vfstack" id="vz"><div class="card vfcard vfnext" id="vn2"></div><div class="card vfcard" id="vc"></div></div>
+  <div class="vfbtns"><button class="vfbtn f" id="bF">✗ Falso</button><button class="vfbtn t" id="bT">✓ Verdadero</button></div>
+  <div class="kb">← FALSO · VERDADERO → · ¡desliza la tarjeta!</div>
+  <div class="vfexp" id="vx"><div class="mut" style="text-align:center;font-size:.85rem">Aquí verás el truco de cada frase.</div></div>`;
+  $("#vq").onclick=()=>go("vf");$("#bT").onclick=()=>answerVF(true);$("#bF").onclick=()=>answerVF(false);
+  setupSwipe();nextVF();
+}
+function setupSwipe(){
+  const z=$("#vz"),c=$("#vc");let x0=null,dx=0,t0=0;
+  z.onpointerdown=e=>{if(V.lock)return;x0=e.clientX;dx=0;t0=performance.now();z.setPointerCapture(e.pointerId);c.style.transition="none"};
+  z.onpointermove=e=>{if(x0===null)return;dx=e.clientX-x0;c.style.transform=`translateX(${dx}px) rotate(${dx/16}deg)`;const k=Math.min(1,Math.abs(dx)/55);const t=c.querySelector(".tag.t"),f=c.querySelector(".tag.f");if(t)t.style.opacity=dx>0?k:0;if(f)f.style.opacity=dx<0?k:0;c.style.borderColor=dx>0?"rgba(0,212,160,"+k+")":dx<0?"rgba(255,77,106,"+k+")":"";c.style.boxShadow=dx>0?"0 0 "+(30*k)+"px rgba(0,212,160,.45)":dx<0?"0 0 "+(30*k)+"px rgba(255,77,106,.45)":"";$("#vn2").style.transform="scale("+(.94+.06*k)+") translateY("+(14-14*k)+"px)";$("#vn2").style.opacity=.55+.45*k};
+  const end=()=>{if(x0===null)return;const d=dx,v=d/(performance.now()-t0+1);x0=null;const n2=$("#vn2");n2.style.transform="";n2.style.opacity="";
+    if(Math.abs(d)>55||(Math.abs(d)>22&&Math.abs(v)>.55)){answerVF(d>0)}
+    else{c.style.transition="transform .22s,border-color .22s,box-shadow .22s";c.style.transform="";c.style.borderColor="";c.style.boxShadow="";c.querySelectorAll(".tag").forEach(t=>t.style.opacity=0)}};
+  z.onpointerup=end;z.onpointercancel=end;
+}
+function vfHud(){
+  const n=V.q.length;$("#vn").textContent=Math.min(V.i+1,n)+"/"+n;$("#vp").style.width=(V.i/n*100)+"%";
+  $("#vl").textContent=V.mode==="surv"?"❤️".repeat(V.lives)+"🖤".repeat(3-V.lives):V.miss.length;
+  $("#vs").textContent="🔥 "+V.streak;$("#vk").textContent=V.score;
+}
+function nextVF(){
+  V.i++;
+  if(V.i>=V.q.length||(V.mode==="surv"&&V.lives<=0))return endVF();
+  const c=V.q[V.i],card=$("#vc");
+  card.style.transition="none";card.style.transform="";card.style.opacity="1";card.style.borderColor="";card.style.boxShadow="";
+  card.innerHTML=`<div class="tag t">✓ VERDADERO</div><div class="tag f">✗ FALSO</div><div class="big">${c[3]||"🤔"}</div><div class="st">${esc(c[0])}</div>`;
+  const nx=V.q[V.i+1];$("#vn2").innerHTML=nx?`<div class="big">${nx[3]||"🤔"}</div><div class="st">${esc(nx[0])}</div>`:"";$("#vn2").style.visibility=nx?"visible":"hidden";
+  card.classList.remove("popin");void card.offsetWidth;card.classList.add("popin");
+  V.lock=false;vfHud();
+}
+function answerVF(ans){
+  if(!V||V.lock||V.i>=V.q.length)return;V.lock=true;
+  const c=V.q[V.i],ok=ans===c[1],card=$("#vc");
+  if(ok){
+    V.score++;V.streak++;V.best=Math.max(V.best,V.streak);const g=1+Math.floor(Math.min(V.streak,10)/2);V.xp+=g;addXP(g);SFX.ok(V.streak);
+    if(V.streak===5||V.streak%10===0){showBanner("RACHA x"+V.streak,"🔥 IMPARABLE");SFX.combo();burst(innerWidth/2,innerHeight/3,50)}
+    store.vffail=store.vffail.filter(f=>f!==c[0]);
+    $("#vx").innerHTML=`<div class="fb ok"><b class="t">✓ +${g} XP</b> <span class="mut">«${esc(c[0])}»</span><br>${esc(c[2])}</div>`;
+  }else{
+    V.lives--;V.streak=0;SFX.ko();if(navigator.vibrate)navigator.vibrate(90);
+    if(!store.vffail.includes(c[0]))store.vffail.push(c[0]);V.miss.push(c);
+    const vx=$("#vx");vx.innerHTML=`<div class="fb ko"><b class="t">✗ Era ${c[1]?"VERDADERO":"FALSO"}</b> <span class="mut">«${esc(c[0])}»</span><br>${esc(c[2])}</div>`;vx.classList.remove("shake");void vx.offsetWidth;vx.classList.add("shake");
+  }
+  if(V.score%25===0&&ok)store.vfbest=Math.max(store.vfbest,V.best);
+  vfHud();save();
+  card.style.transition=reduce?"none":"transform .14s ease-in,opacity .14s";
+  card.style.transform=`translateX(${ans?140:-140}%) rotate(${ans?22:-22}deg)`;card.style.opacity="0";
+  const my=V;setTimeout(()=>{if(V===my&&$("#vc"))nextVF()},reduce?0:140);
+}
+function endVF(){
+  const total=V.i>V.q.length?V.q.length:V.i,sc=V.score,win=V.lives>0;
+  store.vfbest=Math.max(store.vfbest,V.best);
+  let bonus=0;if(win&&V.miss.length===0&&total>=10){bonus=40;addXP(40)}
+  save();if(win){SFX.win();confetti(sc===total?260:140)}else SFX.lose();
+  const pct=total?Math.round(sc/total*100):0;
+  app.innerHTML=`<div class="card res"><div class="emo">${!win?"💀":V.miss.length?"🏆":"👑"}</div><h2 style="margin:8px 0 4px">${!win?"Te quedaste sin vidas":V.miss.length?"¡Ronda completada!":"¡PERFECTO!"}</h2>
+  <div class="stats"><div class="pill"><div class="l">Aciertos</div><div class="v g">${sc}/${total}</div></div><div class="pill"><div class="l">Precisión</div><div class="v p">${pct}%</div></div><div class="pill"><div class="l">Mejor racha</div><div class="v y">${V.best}</div></div><div class="pill"><div class="l">XP</div><div class="v g">+${V.xp+bonus}</div></div></div>
+  <p class="mut" style="margin-top:12px">${V.miss.length?"Las que se escaparon (se guardan en «Mis fallos»):":"Sin ningún fallo. ¡Bonus +40 XP!"}</p>
+  <div class="actions"><button class="big-btn play" id="vagain">Otra vez</button><button class="big-btn alt" id="vmenu">Menú V/F</button></div></div>
+  ${V.miss.slice(0,40).map(c=>`<div class="card" style="margin-bottom:10px"><div style="font-weight:600;margin-bottom:6px">${c[3]||"🤔"} ${esc(c[0])}</div><div class="fb ok"><b class="t">${c[1]?"VERDADERO":"FALSO"}</b><br>${esc(c[2])}</div></div>`).join("")}${V.miss.length>40?`<p class="mut">…y ${V.miss.length-40} más en «Mis fallos».</p>`:""}`;
+  const m=V.mode;$("#vagain").onclick=()=>startVF(m);$("#vmenu").onclick=()=>go("vf");
+}
+document.addEventListener("keydown",e=>{
+  if(!V||!$("#vc")||e.target.tagName==="TEXTAREA"||e.target.tagName==="INPUT")return;
+  if(e.key==="ArrowRight")answerVF(true);else if(e.key==="ArrowLeft")answerVF(false);
+});
+go("home");
+</script>
+</body>
+</html>
