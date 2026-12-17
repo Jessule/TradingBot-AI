@@ -128,7 +128,7 @@ textarea:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px var(
 @keyframes drift{to{transform:translate(8vmax,6vmax) scale(1.15)}}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:55}
 #app>*{animation:rise .38s cubic-bezier(.2,.8,.3,1) both}
-@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:.999;transform:translateY(16px)}to{opacity:1;transform:none}}
 .opt{animation:rise .4s cubic-bezier(.2,.8,.3,1) both}
 .opt:nth-child(2){animation-delay:.05s}.opt:nth-child(3){animation-delay:.1s}.opt:nth-child(4){animation-delay:.15s}
 .opt.ok{animation:pulseOk .7s}
@@ -147,7 +147,7 @@ textarea:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px var(
 .banner small{display:block;font-size:.3em;color:var(--yellow);text-shadow:none;letter-spacing:3px;margin-top:8px}
 @keyframes banner{0%{opacity:0;transform:scale(.4)}18%{opacity:1;transform:scale(1.18)}65%{opacity:1;transform:scale(1)}100%{opacity:0;transform:translateY(-34px) scale(1.06)}}
 .star{display:inline-block;animation:starpop .55s cubic-bezier(.2,1.5,.4,1) both;color:var(--yellow);text-shadow:0 0 14px rgba(245,197,66,.6)}
-@keyframes starpop{0%{transform:scale(0) rotate(-120deg);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes starpop{0%{transform:scale(0) rotate(-120deg);opacity:.999}100%{transform:scale(1);opacity:1}}
 .fly{animation:fly .4s ease-in forwards!important}
 @keyframes fly{to{transform:translateX(110%) rotate(14deg);opacity:0}}
 .timebar i.low{animation:blink .5s infinite alternate}
@@ -170,7 +170,7 @@ textarea:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px var(
 .fc .fb2{display:none}
 .fc.on{background:linear-gradient(160deg,#0f2a26,var(--surface));border-color:var(--accent-line);animation:flipin .4s}
 .fc.on .ff{display:none}.fc.on .fb2{display:block}
-@keyframes flipin{from{transform:rotateX(80deg);opacity:.2}to{transform:none;opacity:1}}
+@keyframes flipin{from{transform:rotateX(80deg);opacity:.999}to{transform:none;opacity:1}}
 .trick{background:linear-gradient(135deg,rgba(245,197,66,.1),var(--surface));border-color:rgba(245,197,66,.3);margin-top:16px;font-size:1rem}
 .ord{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .ordb{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:10px 14px;font-weight:600;font-size:.9rem;cursor:pointer;transition:all .15s}
@@ -205,7 +205,7 @@ textarea:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px var(
 .vfcard{cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pan-y;overflow:hidden;min-height:240px;will-change:transform}
 .vfcard:active{cursor:grabbing}
 .vfcard.popin{animation:popin .22s cubic-bezier(.2,1.3,.4,1)}
-@keyframes popin{from{transform:scale(.88);opacity:.2}to{transform:none;opacity:1}}
+@keyframes popin{from{transform:scale(.88);opacity:.999}to{transform:none;opacity:1}}
 .vfcard .tag{position:absolute;top:14px;font-family:var(--mono);font-weight:700;font-size:.8rem;letter-spacing:1px;padding:5px 10px;border-radius:9px;opacity:0;pointer-events:none;border:2px solid}
 .vfcard .tag.t{left:14px;color:var(--accent);border-color:var(--accent);transform:rotate(-8deg)}
 .vfcard .tag.f{right:14px;color:var(--red);border-color:var(--red);transform:rotate(8deg)}
